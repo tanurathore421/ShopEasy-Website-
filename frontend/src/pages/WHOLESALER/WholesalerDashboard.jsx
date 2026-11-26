@@ -32,6 +32,59 @@ function WholesalerDashboard() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
+const [isEditingProfile, setIsEditingProfile] = useState(false);
+
+const [profileForm, setProfileForm] = useState({
+  name: "",
+  businessName: "",
+  email: "",
+  phone: "",
+  address: "",
+  gstNumber: "",
+});
+
+const handleEditProfile = () => {
+  setProfileForm({
+    name: profile?.name || "",
+    businessName: profile?.businessName || "",
+    email: profile?.email || "",
+    phone: profile?.phone || "",
+    address: profile?.address || "",
+    gstNumber: profile?.gstNumber || "",
+  });
+
+  setIsEditingProfile(true);
+};
+
+const handleProfileSubmit = async (e) => {
+  e.preventDefault();
+  setLoading(true);
+  setError("");
+  setMessage("");
+
+  try {
+    const response = await fetch(`${API}/profile`, {
+      method: "PUT",
+      headers,
+      body: JSON.stringify(profileForm),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Profile update failed");
+    }
+
+    setProfile(data.profile || profileForm);
+    setIsEditingProfile(false);
+    setMessage(data.message || "Profile updated successfully!");
+  } catch (err) {
+    setError(err.message);
+  } finally {
+    setLoading(false);
+  }
+};
+
   const headers = {
     Authorization: `Bearer ${token}`,
     "Content-Type": "application/json",
@@ -343,7 +396,7 @@ function WholesalerDashboard() {
           </section>
         )}
 
-        {section === "profile" && (
+     {/*    {section === "profile" && (
           <section className="supplier-panel">
             <h2>Business Profile</h2>
             {profile ? (
@@ -359,7 +412,132 @@ function WholesalerDashboard() {
               <p>Loading profile...</p>
             )}
           </section>
-        )}
+        )} */}
+        {section === "profile" && (
+  <section className="supplier-panel">
+    <div className="profile-heading">
+      <h2>Business Profile</h2>
+
+      {!isEditingProfile && profile && (
+        <button
+          className="edit-profile-btn"
+          onClick={handleEditProfile}
+        >
+          ✎ Edit Profile
+        </button>
+      )}
+    </div>
+
+    {profile ? (
+      isEditingProfile ? (
+        <form
+          className="supplier-form profile-edit-form"
+          onSubmit={handleProfileSubmit}
+        >
+          <label>Full Name</label>
+          <input
+            required
+            value={profileForm.name}
+            onChange={(e) =>
+              setProfileForm({
+                ...profileForm,
+                name: e.target.value,
+              })
+            }
+          />
+
+          <label>Business Name</label>
+          <input
+            value={profileForm.businessName}
+            onChange={(e) =>
+              setProfileForm({
+                ...profileForm,
+                businessName: e.target.value,
+              })
+            }
+          />
+
+          <label>Email</label>
+          <input
+            type="email"
+            required
+            value={profileForm.email}
+            onChange={(e) =>
+              setProfileForm({
+                ...profileForm,
+                email: e.target.value,
+              })
+            }
+          />
+
+          <label>Phone</label>
+          <input
+            value={profileForm.phone}
+            onChange={(e) =>
+              setProfileForm({
+                ...profileForm,
+                phone: e.target.value,
+              })
+            }
+          />
+
+          <label>Address</label>
+          <textarea
+            value={profileForm.address}
+            onChange={(e) =>
+              setProfileForm({
+                ...profileForm,
+                address: e.target.value,
+              })
+            }
+          />
+
+          <label>GST Number</label>
+          <input
+            value={profileForm.gstNumber}
+            onChange={(e) =>
+              setProfileForm({
+                ...profileForm,
+                gstNumber: e.target.value,
+              })
+            }
+          />
+
+          <div className="profile-action-buttons">
+            <button type="submit" disabled={loading}>
+              {loading ? "Saving..." : "Save Changes"}
+            </button>
+
+            <button
+              type="button"
+              className="cancel-profile-btn"
+              onClick={() => setIsEditingProfile(false)}
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      ) : (
+        <div className="supplier-profile">
+          <p><strong>Name:</strong> {profile.name}</p>
+          <p>
+            <strong>Business:</strong>{" "}
+            {profile.businessName || "Not provided"}
+          </p>
+          <p><strong>Email:</strong> {profile.email}</p>
+          <p><strong>Phone:</strong> {profile.phone}</p>
+          <p><strong>Address:</strong> {profile.address}</p>
+          <p>
+            <strong>GST:</strong>{" "}
+            {profile.gstNumber || "Not provided"}
+          </p>
+        </div>
+      )
+    ) : (
+      <p>Loading profile...</p>
+    )}
+  </section>
+)}
       </main>
     </div>
   );

@@ -59,7 +59,7 @@ export function Navbar() {
         </>
       )}
 
-      {!isLoggedIn && <NavLink to="/auth">Login/Sign Up</NavLink>}
+      {!isLoggedIn && <NavLink to="/auth">LOGIN / REGISTER</NavLink>}
 
       <NavLink to="/help">HELP</NavLink>
     </nav>

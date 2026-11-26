@@ -39,6 +39,13 @@
   font-weight: 600;
 }
 
+.wholesaler-refresh-btn:hover,
+.wholesaler-form-actions button:hover {
+  background: #1769aa;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 12px rgba(23, 105, 170, 0.3);
+}
+
 .wholesaler-refresh-btn:disabled,
 .wholesaler-form-actions button:disabled {
   opacity: 0.6;
@@ -212,6 +219,10 @@
 
 .edit-wholesaler-btn {
   background: #2563eb;
+}
+
+.edit-wholesaler-btn:hover {
+  background: #1d4ed8;
 }
 
 .deactivate-wholesaler-btn {

@@ -87,7 +87,7 @@ function Login() {
       console.log("USER:", user);
       console.log("ROLE:", role);
 
-      alert("Login successful");
+      /* alert("Login successful"); */
 
       // Redirect based on role
       if (role === "admin") {

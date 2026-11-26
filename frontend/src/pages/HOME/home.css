@@ -1,138 +1,432 @@
 
+/* ==========================================
+   PREMIUM LIGHT THEME E-COMMERCE HOMEPAGE
+========================================== */
 
 .home {
   width: 100%;
+  min-height: 100vh;
   box-sizing: border-box;
+  background: #f8faff;
+  font-family: "Segoe UI", Arial, sans-serif;
+  overflow: hidden;
 }
 
-/* Hero Section */
-.hero {
-  width: 100%;
-  min-height: 450px;
+/* ==========================================
+   HERO SECTION
+========================================== */
 
-  background: linear-gradient(135deg, #dbeafe, #eff6ff);
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 540px;
+  padding: 75px 8%;
+  box-sizing: border-box;
 
   display: flex;
   justify-content: center;
   align-items: center;
+  text-align: left;
 
-  text-align: center;
-  padding: 60px 20px;
-  box-sizing: border-box;
+  background:
+    radial-gradient(circle at 85% 20%, #fce7f3 0%, transparent 25%),
+    radial-gradient(circle at 5% 90%, #dbeafe 0%, transparent 35%),
+    linear-gradient(120deg, #eff6ff, #f5f3ff 55%, #fff1f2);
+
+  overflow: hidden;
 }
+
+/* Decorative circles */
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 390px;
+  height: 390px;
+  right: 8%;
+  top: 10%;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #dbeafe, #e9d5ff);
+  opacity: 0.55;
+  filter: blur(2px);
+  animation: lightFloat 7s ease-in-out infinite;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  right: 32%;
+  bottom: 7%;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fbcfe8, #fed7aa);
+  opacity: 0.6;
+  animation: lightFloat 5s ease-in-out infinite reverse;
+}
+
+/* HERO CONTENT */
 
 .hero-content {
-  max-width: 700px;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1150px;
+  margin: auto;
 }
+
+/* HEADING */
 
 .hero h1 {
-  font-size: 48px;
-  color: #1f2937;
-  margin: 0 0 20px;
+  max-width: 720px;
+  margin: 0 0 22px;
+
+  color: #172554;
+  font-size: clamp(40px, 5.5vw, 62px);
+  font-weight: 900;
+  letter-spacing: -2px;
+  line-height: 1.15;
 }
+
+/* DESCRIPTION */
 
 .hero p {
-  font-size: 20px;
-  color: #4b5563;
-  margin: 0 0 30px;
-  line-height: 1.6;
+  max-width: 570px;
+  margin: 0 0 32px;
+
+  color: #64748b;
+  font-size: 18px;
+  line-height: 1.85;
 }
 
+/* SHOP BUTTON */
+
 .shop-btn {
-  display: inline-block;
-  background-color: #2563eb;
-  color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 15px 33px;
+
+  color: #ffffff;
+  background: linear-gradient(120deg, #6366f1, #8b5cf6);
 
   text-decoration: none;
-  font-size: 16px;
-  font-weight: bold;
+  font-size: 15px;
+  font-weight: 800;
 
-  padding: 12px 28px;
-  border-radius: 6px;
+  border-radius: 11px;
+  border: none;
 
-  transition: background-color 0.3s ease;
+  box-shadow: 0 9px 22px rgba(99, 102, 241, 0.22);
+
+  transition: all 0.3s ease;
 }
 
 .shop-btn:hover {
-  background-color: #1d4ed8;
+  color: #ffffff;
+  background: linear-gradient(120deg, #4f46e5, #7c3aed);
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(99, 102, 241, 0.3);
 }
 
-/* Features Section */
+.shop-btn:active {
+  transform: scale(0.97);
+}
+
+/* ==========================================
+   ANIMATION
+========================================== */
+
+@keyframes lightFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-17px);
+  }
+}
+
+/* ==========================================
+   FEATURES SECTION
+========================================== */
+
 .features {
-  padding: 50px 30px;
+  position: relative;
+  padding: 75px 7%;
   text-align: center;
-  background-color: #ffffff;
+  background: #ffffff;
   box-sizing: border-box;
 }
 
+/* SECTION TITLE */
+
 .features h2 {
-  font-size: 32px;
-  color: #1f2937;
-  margin: 0 0 35px;
+  margin: 0 0 15px;
+  color: #172554;
+  font-size: 36px;
+  font-weight: 850;
+  letter-spacing: -1px;
 }
 
+/* FEATURE CONTAINER */
+
 .feature-container {
-  max-width: 1100px;
-  margin: 0 auto;
+  max-width: 1150px;
+  margin: 45px auto 0;
 
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 25px;
 }
 
+/* FEATURE CARDS */
+
 .feature-card {
-  background-color: #f9fafb;
+  position: relative;
+  min-height: 175px;
+  padding: 35px 25px;
 
-  padding: 30px 20px;
-  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #e9eaf5;
+  border-radius: 19px;
 
-  border: 1px solid #e5e7eb;
+  box-shadow: 0 7px 25px rgba(30, 41, 59, 0.045);
 
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+/* DECORATIVE BACKGROUND */
+
+.feature-card::before {
+  content: "";
+  position: absolute;
+  width: 115px;
+  height: 115px;
+  top: -55px;
+  right: -40px;
+
+  border-radius: 50%;
+  background: #ede9fe;
+  opacity: 0.65;
+
+  transition: all 0.35s ease;
 }
 
 .feature-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  transform: translateY(-9px);
+  box-shadow: 0 17px 35px rgba(99, 102, 241, 0.11);
+  border-color: #c7d2fe;
 }
+
+.feature-card:hover::before {
+  transform: scale(1.6);
+}
+
+/* INDIVIDUAL CARD COLORS */
+
+.feature-card:nth-child(1) {
+  background: linear-gradient(145deg, #ffffff, #f0f5ff);
+  border-bottom: 4px solid #6366f1;
+}
+
+.feature-card:nth-child(1)::before {
+  background: #c7d2fe;
+}
+
+.feature-card:nth-child(2) {
+  background: linear-gradient(145deg, #ffffff, #fff1f6);
+  border-bottom: 4px solid #ec4899;
+}
+
+.feature-card:nth-child(2)::before {
+  background: #fbcfe8;
+}
+
+.feature-card:nth-child(3) {
+  background: linear-gradient(145deg, #ffffff, #ecfdf5);
+  border-bottom: 4px solid #10b981;
+}
+
+.feature-card:nth-child(3)::before {
+  background: #a7f3d0;
+}
+
+/* FEATURE HEADING */
 
 .feature-card h3 {
-  color: #2563eb;
+  position: relative;
   margin: 0 0 15px;
-  font-size: 20px;
+
+  color: #4f46e5;
+  font-size: 21px;
+  font-weight: 800;
 }
+
+.feature-card:nth-child(2) h3 {
+  color: #db2777;
+}
+
+.feature-card:nth-child(3) h3 {
+  color: #059669;
+}
+
+/* FEATURE DESCRIPTION */
 
 .feature-card p {
-  color: #6b7280;
-  line-height: 1.6;
+  position: relative;
   margin: 0;
+
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.8;
 }
 
-/* Mobile Responsive */
-@media (max-width: 768px) {
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 950px) {
+
   .hero {
-    min-height: 400px;
-    padding: 40px 20px;
+    min-height: 470px;
+    padding: 60px 6%;
+  }
+
+  .hero h1 {
+    font-size: 46px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .features {
+    padding: 60px 5%;
+  }
+
+  .feature-container {
+    gap: 17px;
+  }
+
+  .feature-card {
+    padding: 28px 18px;
+  }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+
+  .hero {
+    min-height: 420px;
+    padding: 50px 20px;
+    text-align: center;
+  }
+
+  .hero::before {
+    width: 220px;
+    height: 220px;
+    right: -70px;
+    top: 15px;
+  }
+
+  .hero::after {
+    width: 90px;
+    height: 90px;
+    right: 12%;
+    bottom: 15px;
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 
   .hero h1 {
     font-size: 36px;
+    letter-spacing: -1px;
   }
 
   .hero p {
-    font-size: 17px;
+    font-size: 15px;
+    line-height: 1.75;
   }
 
-  .feature-container {
-    grid-template-columns: 1fr;
+  .shop-btn {
+    padding: 13px 27px;
+    font-size: 14px;
   }
 
   .features {
-    padding: 40px 20px;
+    padding: 50px 18px;
   }
 
   .features h2 {
     font-size: 28px;
   }
+
+  .feature-container {
+    grid-template-columns: 1fr;
+    gap: 17px;
+    margin-top: 30px;
+  }
+
+  .feature-card {
+    min-height: auto;
+    padding: 28px 22px;
+    border-radius: 15px;
+  }
+
+  .feature-card h3 {
+    font-size: 19px;
+  }
 }
 
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 380px) {
+
+  .hero {
+    min-height: 380px;
+    padding: 40px 15px;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  .features h2 {
+    font-size: 25px;
+  }
+
+  .feature-card {
+    padding: 23px 17px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before,
+  .hero::after {
+    animation: none;
+  }
+
+  .shop-btn,
+  .feature-card,
+  .feature-card::before {
+    transition: none;
+  }
+}

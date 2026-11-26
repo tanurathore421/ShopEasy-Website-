@@ -26,13 +26,41 @@
 
 .supplier-refresh-btn,
 .supplier-status-tabs button {
-  border: 1px solid #dce2eb;
-  background: #fff;
-  color: #344054;
+  border: 1px solid #dce2eb !important;
+  background: #fff !important;
+  color: #344054 !important;
   border-radius: 9px;
   padding: 9px 15px;
   font-weight: 650;
   cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Hover */
+.supplier-refresh-btn:hover,
+.supplier-status-tabs button:hover {
+  background: #344054 !important;
+  color: #fff !important;
+  border-color: #344054 !important;
+}
+
+/* Selected tab stays colored */
+.supplier-status-tabs button.active {
+  background: #344054 !important;
+  color: #fff !important;
+  border-color: #344054 !important;
+}
+
+/* Click animation */
+.supplier-refresh-btn:active,
+.supplier-status-tabs button:active {
+  transform: scale(0.97);
+}
+
+.supplier-refresh-btn,
+.supplier-status-tabs button:hover {
+  background: #344054 !important;
+  color: #fff !important;
 }
 
 .supplier-refresh-btn:disabled,
@@ -60,9 +88,9 @@
 }
 
 .supplier-status-tabs button.selected {
-  background: #172b4d;
-  border-color: #172b4d;
-  color: #fff;
+  background: #172b4d !important;
+  border-color: #172b4d !important;
+  color: #fff !important ;
 }
 
 .supplier-approval-toolbar input {
@@ -258,13 +286,24 @@
 }
 
 .supplier-approve-btn {
-  background: #087443;
+  background: #087443 !important;
   color: #fff;
 }
 
 .supplier-reject-btn {
-  background: #fff1f0;
-  color: #b42318;
+  background: #fff1f0 !important;
+  color: #b42318 !important;
+}
+
+.supplier-reject-btn:hover {
+
+   transform: translateY(-3px);
+  box-shadow: 0 5px 12px rgba(16,24,40,.15);
+}
+
+.supplier-approve-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 12px rgba(16,24,40,.15);
 }
 
 .supplier-rejection-reason {

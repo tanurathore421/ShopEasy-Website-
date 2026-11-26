@@ -52,9 +52,14 @@
 }
 
 .products-add-btn {
+  color: #3157d5;
+  background: #fff;
+  border: 1px solid #cfd9ff;
+}
+
+.products-add-btn:hover {
+   background:  #3157d5;
   color: #fff;
-  background: #3157d5;
-  border: 1px solid #3157d5;
 }
 
 .products-toolbar-actions button:disabled {
@@ -372,13 +377,31 @@
 }
 
 .product-edit-btn {
-  background: #3157d5;
+  background: #3157d5 !important;
+  color: white;
+  transition: all 0.3s ease;
 }
 
+.product-edit-btn:hover {
+  background: #3157d5 !important;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 12px rgba(49, 87, 213, 0.3);
+}
+
+.product-edit-btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
 .product-deactivate-btn {
   background: #dc4444 !important;
 }
 
+
+.product-deactivate-btn:hover {
+  background: #dc4444 !important;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 12px rgba(163, 15, 34, 0.3);
+}
 .product-activate-btn {
   background: #15803d !important;
 }

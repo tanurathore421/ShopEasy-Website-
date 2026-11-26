@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./cart.css";
@@ -12,13 +11,11 @@ function Cart() {
   const getUserIdFromToken = () => {
     const token = localStorage.getItem("token");
 
-    if (!token) {
-      return null;
-    }
+    if (!token) return null;
 
     try {
       const payload = JSON.parse(
-        atob(token.split(".")[1])
+        atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")),
       );
 
       return payload.userId || null;
@@ -32,9 +29,7 @@ function Cart() {
   const getCartKey = () => {
     const userId = getUserIdFromToken();
 
-    if (!userId) {
-      return null;
-    }
+    if (!userId) return null;
 
     return `cart_${userId}`;
   };
@@ -49,13 +44,9 @@ function Cart() {
         return;
       }
 
-      const savedCart = JSON.parse(
-        localStorage.getItem(cartKey) || "[]"
-      );
+      const savedCart = JSON.parse(localStorage.getItem(cartKey) || "[]");
 
-      setCart(
-        Array.isArray(savedCart) ? savedCart : []
-      );
+      setCart(Array.isArray(savedCart) ? savedCart : []);
     } catch (error) {
       console.error("Cart loading error:", error);
       setCart([]);
@@ -75,10 +66,7 @@ function Cart() {
     }
 
     try {
-      localStorage.setItem(
-        cartKey,
-        JSON.stringify(updatedCart)
-      );
+      localStorage.setItem(cartKey, JSON.stringify(updatedCart));
 
       setCart(updatedCart);
     } catch (error) {
@@ -116,30 +104,63 @@ function Cart() {
 
         return item;
       })
-      .filter((item) => item.quantity > 0);
+      .filter((item) => Number(item.quantity || 0) > 0);
 
     saveCart(updatedCart);
   };
 
-  // REMOVE PRODUCT FROM CART
+  // REMOVE PRODUCT
   const removeFromCart = (id) => {
-    const updatedCart = cart.filter(
-      (item) => item._id !== id
-    );
+    const updatedCart = cart.filter((item) => item._id !== id);
 
     saveCart(updatedCart);
   };
 
-  // CALCULATE TOTAL
+  // BUY SINGLE PRODUCT
+  const handleBuySingleProduct = (item) => {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      alert("Please login before checkout.");
+      navigate("/auth");
+      return;
+    }
+
+    const userId = getUserIdFromToken();
+
+    if (!userId) {
+      alert("Invalid login session. Please login again.");
+      navigate("/auth");
+      return;
+    }
+
+    const singleProduct = [
+      {
+        ...item,
+        quantity: Number(item.quantity || 1),
+      },
+    ];
+
+    try {
+      localStorage.setItem(`buynow_${userId}`, JSON.stringify(singleProduct));
+
+      navigate("/checkout", {
+        state: { mode: "buyNow" },
+      });
+    } catch (error) {
+      console.error("Buy Now error:", error);
+      alert("Unable to start checkout.");
+    }
+  };
+
+  // TOTAL PRICE
   const totalPrice = cart.reduce(
     (total, item) =>
-      total +
-      Number(item.price || 0) *
-        Number(item.quantity || 1),
-    0
+      total + Number(item.price || 0) * Number(item.quantity || 1),
+    0,
   );
 
-  // GO TO CHECKOUT
+  // NORMAL CART CHECKOUT
   const handleCheckout = () => {
     const token = localStorage.getItem("token");
 
@@ -154,10 +175,10 @@ function Cart() {
       return;
     }
 
-    // Do not create orders here.
-    // Orders should be created by the backend
-    // after COD processing or successful payment verification.
-    navigate("/checkout");
+    // Clear any previous Buy Now navigation state
+    navigate("/checkout", {
+      state: { mode: "cart" },
+    });
   };
 
   // LOADING
@@ -177,11 +198,10 @@ function Cart() {
       {cart.length === 0 ? (
         <div className="empty-cart">
           <h2>Cart is Empty</h2>
+
           <p>Please add some products.</p>
 
-          <button
-            onClick={() => navigate("/")}
-          >
+          <button onClick={() => navigate("/products")}>
             Continue Shopping
           </button>
         </div>
@@ -189,68 +209,65 @@ function Cart() {
         <div className="cart-container">
           <div className="cart-products">
             {cart.map((item) => (
-              <div
-                className="cart-card"
-                key={item._id}
-              >
-                <img
-                  src={item.image}
-                  alt={item.name}
-                  className="cart-image"
-                />
+              <div className="cart-card" key={item._id}>
+                <img src={item.image} alt={item.name} className="cart-image" />
 
-                <div className="cart-info">
-                  <h2>{item.name}</h2>
+               
+<div className="cart-info">
+  <h2>{item.name}</h2>
 
-                  <p>
-                    Price: ₹
-                    {Number(item.price || 0).toFixed(2)}
-                  </p>
+  <p className="cart-unit-price">
+    Price: ₹{Number(item.price || 0).toFixed(2)}
+  </p>
 
-                  <div className="quantity">
-                    <button
-                      onClick={() =>
-                        decreaseQuantity(item._id)
-                      }
-                      disabled={
-                        Number(item.quantity || 1) <= 1
-                      }
-                      aria-label={`Decrease ${item.name} quantity`}
-                    >
-                      -
-                    </button>
+  <p className="cart-quantity-display">
+    Quantity: {Number(item.quantity || 1)}
+  </p>
 
-                    <span>
-                      {Number(item.quantity || 1)}
-                    </span>
+  <p className="cart-subtotal">
+    Subtotal: ₹
+    {(
+      Number(item.price || 0) *
+      Number(item.quantity || 1)
+    ).toFixed(2)}
+  </p>
 
-                    <button
-                      onClick={() =>
-                        increaseQuantity(item._id)
-                      }
-                      aria-label={`Increase ${item.name} quantity`}
-                    >
-                      +
-                    </button>
-                  </div>
+  <div className="quantity">
+    <button
+      onClick={() => decreaseQuantity(item._id)}
+      disabled={Number(item.quantity || 1) <= 1}
+      aria-label={`Decrease ${item.name} quantity`}
+    >
+      −
+    </button>
 
-                  <p>
-                    Subtotal: ₹
-                    {(
-                      Number(item.price || 0) *
-                      Number(item.quantity || 1)
-                    ).toFixed(2)}
-                  </p>
+    <span>{Number(item.quantity || 1)}</span>
 
-                  <button
-                    className="remove-button"
-                    onClick={() =>
-                      removeFromCart(item._id)
-                    }
-                  >
-                    Remove
-                  </button>
-                </div>
+    <button
+      onClick={() => increaseQuantity(item._id)}
+      aria-label={`Increase ${item.name} quantity`}
+    >
+      +
+    </button>
+  </div>
+
+  <div className="cart-item-actions">
+    <button
+      className="buy-single-button"
+      onClick={() => handleBuySingleProduct(item)}
+    >
+      Buy Now
+    </button>
+
+    <button
+      className="remove-button"
+      onClick={() => removeFromCart(item._id)}
+    >
+      Remove
+    </button>
+  </div>
+</div>
+
               </div>
             ))}
           </div>
@@ -258,20 +275,13 @@ function Cart() {
           <div className="cart-total">
             <h2>Order Summary</h2>
 
-            <p>
-              Total: ₹{totalPrice.toFixed(2)}
-            </p>
+            <p>Total: ₹{totalPrice.toFixed(2)}</p>
 
-            <button
-              className="checkout-button"
-              onClick={handleCheckout}
-            >
+            <button className="checkout-button" onClick={handleCheckout}>
               Proceed to Checkout
             </button>
 
-            <button
-              onClick={() => navigate("/")}
-            >
+            <button onClick={() => navigate("/products")}>
               Continue Shopping
             </button>
           </div>
@@ -282,337 +292,3 @@ function Cart() {
 }
 
 export default Cart;
-
-/* import { useEffect, useState } from "react";
-import axios from "axios";
-import { useNavigate } from "react-router-dom";
-import "./cart.css";
-
-function Cart() {
-  const [cart, setCart] = useState([]);
-  const navigate = useNavigate();
-
-  // ==========================================
-  // GET USER ID FROM TOKEN
-  // ==========================================
-  const getUserIdFromToken = () => {
-    const token = localStorage.getItem("token");
-
-    if (!token) {
-      return null;
-    }
-
-    try {
-      const payload = JSON.parse(
-        atob(token.split(".")[1])
-      );
-
-      return payload.userId;
-    } catch (error) {
-      console.error("TOKEN ERROR:", error);
-      return null;
-    }
-  };
-
-  // ==========================================
-  // GET CART KEY FOR CURRENT USER
-  // ==========================================
-  const getCartKey = () => {
-    const userId = getUserIdFromToken();
-
-    if (!userId) {
-      return null;
-    }
-
-    return `cart_${userId}`;
-  };
-
-  // ==========================================
-  // LOAD CART
-  // ==========================================
- useEffect(() => {
-  const token = localStorage.getItem("token");
-
-  if (!token) {
-    setCart([]);
-    return;
-  }
-
-  let userId;
-
-  try {
-    const payload = JSON.parse(
-      atob(token.split(".")[1])
-    );
-
-    userId = payload.userId;
-  } catch (error) {
-    console.error("TOKEN ERROR:", error);
-    setCart([]);
-    return;
-  }
-
-  if (!userId) {
-    setCart([]);
-    return;
-  }
-
-  const cartKey = `cart_${userId}`;
-
-  const savedCart =
-    JSON.parse(localStorage.getItem(cartKey) || "[]");
-
-  setCart(savedCart);
-}, []);
-
-  // ==========================================
-  // SAVE CART
-  // ==========================================
-  const saveCart = (updatedCart) => {
-    const cartKey = getCartKey();
-
-    if (!cartKey) {
-      return;
-    }
-
-    localStorage.setItem(
-      cartKey,
-      JSON.stringify(updatedCart)
-    );
-
-    setCart(updatedCart);
-  };
-
-  // ==========================================
-  // INCREASE QUANTITY
-  // ==========================================
-  const increaseQuantity = (id) => {
-    const updatedCart = cart.map((item) => {
-      if (item._id === id) {
-        return {
-          ...item,
-          quantity: item.quantity + 1,
-        };
-      }
-
-      return item;
-    });
-
-    saveCart(updatedCart);
-  };
-
-  // ==========================================
-  // DECREASE QUANTITY
-  // ==========================================
-  const decreaseQuantity = (id) => {
-    const updatedCart = cart
-      .map((item) => {
-        if (item._id === id) {
-          return {
-            ...item,
-            quantity: item.quantity - 1,
-          };
-        }
-
-        return item;
-      })
-      .filter((item) => item.quantity > 0);
-
-    saveCart(updatedCart);
-  };
-
-  // ==========================================
-  // REMOVE ITEM
-  // ==========================================
-  const removeFromCart = (id) => {
-    const updatedCart = cart.filter(
-      (item) => item._id !== id
-    );
-
-    saveCart(updatedCart);
-  };
-
-  // ==========================================
-  // TOTAL
-  // ==========================================
-  const totalPrice = cart.reduce(
-    (total, item) => {
-      return (
-        total +
-        Number(item.price) * Number(item.quantity)
-      );
-    },
-    0
-  );
-
-  // ==========================================
-  // CHECKOUT
-  // ==========================================
-  const handleCheckout = async () => {
-    try {
-      const token = localStorage.getItem("token");
-
-      if (!token) {
-        alert("Please login before checkout");
-        navigate("/auth");
-        return;
-      }
-
-      if (cart.length === 0) {
-        alert("Your cart is empty");
-        return;
-      }
-
-        window.location.href = "/checkout";
-
-      // Place every cart item as an order
-      for (const item of cart) {
-        await axios.post(
-          "http://localhost:3000/api/orders/orders",
-          {
-            productId: item._id,
-            quantity: item.quantity,
-            price: item.price,
-          },
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          }
-        );
-      }
-
-      // Clear only current user's cart
-      const cartKey = getCartKey();
-
-      if (cartKey) {
-        localStorage.removeItem(cartKey);
-      }
-
-      setCart([]);
-
-      alert("Order placed successfully!");
-
-      navigate("/orders");
-
-    } catch (error) {
-      console.error(
-        "Checkout error:",
-        error.response?.data ||
-          error.message
-      );
-
-      alert(
-        error.response?.data?.message ||
-          "Checkout failed. Please try again."
-      );
-    }
-  };
-
-  // ==========================================
-  // UI
-  // ==========================================
-  return (
-    <div className="cart-page">
-
-      <h1>Product Cart</h1>
-
-      {cart.length === 0 ? (
-        <div className="empty-cart">
-          <h2>Cart is Empty</h2>
-
-          <p>
-            Please add some products.
-          </p>
-        </div>
-      ) : (
-        <div className="cart-container">
-
-          <div className="cart-products">
-
-            {cart.map((item) => (
-              <div
-                className="cart-card"
-                key={item._id}
-              >
-
-                <img
-                  src={item.image}
-                  alt={item.name}
-                  className="cart-image"
-                />
-
-                <div className="cart-info">
-
-                  <h2>{item.name}</h2>
-
-                  <p>
-                    Price: ₹ {item.price}
-                  </p>
-
-                  <div className="quantity">
-
-                    <button
-                      onClick={() =>
-                        decreaseQuantity(item._id)
-                      }
-                    >
-                      -
-                    </button>
-
-                    <span>
-                      {item.quantity}
-                    </span>
-
-                    <button
-                      onClick={() =>
-                        increaseQuantity(item._id)
-                      }
-                    >
-                      +
-                    </button>
-
-                  </div>
-
-                  <button
-                    className="remove-button"
-                    onClick={() =>
-                      removeFromCart(item._id)
-                    }
-                  >
-                    Remove
-                  </button>
-
-                </div>
-
-              </div>
-            ))}
-
-          </div>
-
-          <div className="cart-total">
-
-            <h2>Order Summary</h2>
-
-            <p>
-              Total: ₹ {totalPrice}
-            </p>
-
-            <button
-              className="checkout-button"
-              onClick={handleCheckout}
-            >
-              Checkout
-            </button>
-
-          </div>
-
-        </div>
-      )}
-
-    </div>
-  );
-}
-
-export default Cart;
- */

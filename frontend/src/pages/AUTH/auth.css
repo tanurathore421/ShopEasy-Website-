@@ -2,26 +2,26 @@
   box-sizing: border-box;
 }
 
+/* AUTH PAGE BACKGROUND */
+/* AUTH PAGE */
+
 .auth-overlay {
-  position: fixed;
-  inset: 0;
+  position: relative;
 
   width: 100%;
-  height: 100vh;
+  min-height: 100vh;
 
-  background: rgba(0, 0, 0, 0.6);
+  background-color: #f5f5f5;
 
   display: flex;
   justify-content: center;
-  align-items: flex-start;
+  align-items: center;
 
-  padding: 30px 20px;
+  padding: 40px 20px;
 
-  z-index: 9999;
-
-  overflow-y: auto;
+  overflow: visible;
+  z-index: 1;
 }
-
 
 /* AUTH BOX */
 
@@ -31,7 +31,7 @@
   width: 450px;
   max-width: 100%;
 
-  background: #ffffff;
+  background-color: #ffffff;
 
   border-radius: 14px;
 
@@ -39,10 +39,24 @@
 
   margin: auto 0;
 
-  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
 
   animation: authOpen 0.25s ease;
 }
+
+/* MOBILE */
+
+@media (max-width: 500px) {
+  .auth-overlay {
+    padding: 25px 15px;
+  }
+
+  .auth-box {
+    width: 100%;
+    padding: 25px 20px;
+  }
+}
+
 
 
 /* Mobile */

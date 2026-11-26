@@ -116,7 +116,8 @@ function ProductList() {
 
     localStorage.setItem(cartKey, JSON.stringify(cart));
 
-    alert("Product added to cart successfully!");
+  /*   alert("Product added to cart successfully!"); */
+    navigate("/cart");
   };
 
   // Buy Now

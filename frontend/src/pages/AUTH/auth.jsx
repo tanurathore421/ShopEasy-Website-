@@ -113,19 +113,26 @@ const handleLogin = async (e) => {
       navigate("/profile", { replace: true });
     }
 
-  } catch (error) {
-    console.error("LOGIN ERROR:", error);
+ }catch (error) {
+  console.error("LOGIN ERROR:", error);
 
-    alert(
-      error.response?.data?.message || "Login failed"
-    );
+  // Clear all login fields
+  setEmail("");
+  setPassword("");
+  setCaptcha("");
 
-    // Refresh CAPTCHA only
-    getCaptcha();
+  // Show error message
+  alert(
+    error.response?.data?.message ||
+    "Invalid email or password"
+  );
 
-    // Do not close Auth or redirect
-    return;
-  }
+  // Generate a new CAPTCHA
+  await getCaptcha();
+
+  // Stay on the Auth page
+  return;
+}
 };
 
 
@@ -413,10 +420,10 @@ const handleRegister = async (e) => {
 
                 <input
                   type="password"
-                  placeholder="Create a password (minimum 6 characters)"
+                  placeholder="Create a password (minimum 8 characters)"
                   value={registerPassword}
                   onChange={(e) => setRegisterPassword(e.target.value)}
-                  minLength={6}
+                  minLength={8}
                   required
                 />
               </div>
@@ -430,7 +437,7 @@ const handleRegister = async (e) => {
                   placeholder="Confirm your password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  minLength={6}
+                  minLength={8}
                   required
                 />
               </div>
