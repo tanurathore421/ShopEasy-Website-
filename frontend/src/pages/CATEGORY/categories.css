@@ -1,30 +1,44 @@
 
+/* =========================================
+   RESPONSIVE CATEGORIES SECTION
+   Desktop | Laptop | Tablet | Mobile
+========================================= */
+
+.categories,
+.categories * {
+  box-sizing: border-box;
+}
+
 .categories {
   width: 100%;
   padding: 50px 5%;
   background: #f8f9fa;
-  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .categories h2 {
   text-align: center;
-  font-size: 30px;
+  font-size: clamp(22px, 3vw, 30px);
   font-weight: 700;
   color: #222;
-  margin-bottom: 35px;
+  margin: 0 0 35px;
+  line-height: 1.3;
 }
 
 .category-container {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 25px;
+  width: 100%;
   max-width: 1200px;
-  margin: auto;
+  margin: 0 auto;
 }
 
 .category-card {
   position: relative;
-  height: 280px;
+  width: 100%;
+  height: clamp(200px, 23vw, 280px);
+  min-width: 0;
   overflow: hidden;
   border-radius: 15px;
   cursor: pointer;
@@ -32,15 +46,15 @@
 }
 
 .category-card img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
   transition: transform 0.5s ease;
 }
 
 .category-card:hover img {
-  transform: scale(1.1);
+  transform: scale(1.08);
 }
 
 .category-overlay {
@@ -51,31 +65,43 @@
     rgba(0, 0, 0, 0.8),
     rgba(0, 0, 0, 0.05)
   );
+
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   align-items: center;
-  padding: 25px;
-  box-sizing: border-box;
+
+  padding: 20px;
+  text-align: center;
 }
 
 .category-overlay h3 {
   color: white;
-  font-size: 26px;
-  margin-bottom: 15px;
+  font-size: clamp(17px, 2vw, 26px);
+  margin: 0 0 15px;
   text-transform: capitalize;
+  overflow-wrap: anywhere;
 }
 
 .category-overlay button {
-  padding: 11px 25px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 10px 23px;
+  max-width: 100%;
+
   background: #ff6b00;
   color: white;
   border: none;
   border-radius: 25px;
-  font-size: 15px;
+
+  font-size: 14px;
   font-weight: 600;
+  white-space: nowrap;
+
   cursor: pointer;
-  transition: 0.3s;
+  transition: 0.3s ease;
 }
 
 .category-overlay button:hover {
@@ -83,11 +109,50 @@
   transform: translateY(-3px);
 }
 
-/* Tablet */
-@media (max-width: 768px) {
+/* =========================================
+   LARGE DESKTOP
+========================================= */
+
+@media (min-width: 1400px) {
+  .categories {
+    padding: 60px 6%;
+  }
+
   .category-container {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
+    gap: 30px;
+  }
+}
+
+/* =========================================
+   LAPTOP
+========================================= */
+
+@media (max-width: 1100px) {
+  .category-container {
+    gap: 18px;
+  }
+
+  .category-card {
+    height: 240px;
+  }
+
+  .category-overlay {
+    padding: 15px;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .categories {
+    padding: 40px 4%;
+  }
+
+  .category-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
   }
 
   .category-card {
@@ -95,22 +160,99 @@
   }
 
   .categories h2 {
-    font-size: 25px;
+    margin-bottom: 25px;
+  }
+
+  .category-overlay h3 {
+    font-size: 21px;
   }
 }
 
-/* Mobile */
+/* =========================================
+   MOBILE
+========================================= */
+
 @media (max-width: 480px) {
   .categories {
     padding: 30px 15px;
   }
 
   .category-container {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
 
   .category-card {
-    height: 220px;
+    height: 190px;
+    border-radius: 10px;
+  }
+
+  .category-overlay {
+    padding: 10px;
+  }
+
+  .category-overlay h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+
+  .category-overlay button {
+    padding: 8px 13px;
+    font-size: 12px;
+  }
+
+  .categories h2 {
+    font-size: 23px;
+    margin-bottom: 22px;
   }
 }
 
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+  .categories {
+    padding: 25px 10px;
+  }
+
+  .category-container {
+    gap: 9px;
+  }
+
+  .category-card {
+    height: 155px;
+  }
+
+  .category-overlay {
+    padding: 7px;
+  }
+
+  .category-overlay h3 {
+    font-size: 14px;
+    margin-bottom: 7px;
+  }
+
+  .category-overlay button {
+    padding: 7px 10px;
+    font-size: 11px;
+  }
+
+  .categories h2 {
+    font-size: 21px;
+  }
+}
+
+/* =========================================
+   TOUCH DEVICES
+========================================= */
+
+@media (hover: none) {
+  .category-card:hover img {
+    transform: none;
+  }
+
+  .category-overlay button:hover {
+    transform: none;
+  }
+}

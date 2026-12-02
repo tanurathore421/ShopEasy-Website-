@@ -163,7 +163,7 @@ function ProductList() {
             ? `${selectedCategory} Products`
             : search
             ? `Search Results: ${search}`
-            : "All Products"}
+            : ""}
         </h2>
 
         {(selectedCategory || search) && (

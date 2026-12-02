@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./WholesalerDashboard.css";
@@ -19,71 +18,31 @@ function WholesalerDashboard() {
   const token = localStorage.getItem("token");
 
   const [section, setSection] = useState("dashboard");
+  const [menuOpen, setMenuOpen] = useState(false);
+
   const [stats, setStats] = useState({
     total: 0,
     pending: 0,
     approved: 0,
     rejected: 0,
   });
+
   const [products, setProducts] = useState([]);
   const [profile, setProfile] = useState(null);
   const [form, setForm] = useState(initialForm);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [isEditingProfile, setIsEditingProfile] = useState(false);
 
-const [isEditingProfile, setIsEditingProfile] = useState(false);
-
-const [profileForm, setProfileForm] = useState({
-  name: "",
-  businessName: "",
-  email: "",
-  phone: "",
-  address: "",
-  gstNumber: "",
-});
-
-const handleEditProfile = () => {
-  setProfileForm({
-    name: profile?.name || "",
-    businessName: profile?.businessName || "",
-    email: profile?.email || "",
-    phone: profile?.phone || "",
-    address: profile?.address || "",
-    gstNumber: profile?.gstNumber || "",
+  const [profileForm, setProfileForm] = useState({
+    name: "",
+    businessName: "",
+    email: "",
+    phone: "",
+    address: "",
+    gstNumber: "",
   });
-
-  setIsEditingProfile(true);
-};
-
-const handleProfileSubmit = async (e) => {
-  e.preventDefault();
-  setLoading(true);
-  setError("");
-  setMessage("");
-
-  try {
-    const response = await fetch(`${API}/profile`, {
-      method: "PUT",
-      headers,
-      body: JSON.stringify(profileForm),
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.message || "Profile update failed");
-    }
-
-    setProfile(data.profile || profileForm);
-    setIsEditingProfile(false);
-    setMessage(data.message || "Profile updated successfully!");
-  } catch (err) {
-    setError(err.message);
-  } finally {
-    setLoading(false);
-  }
-};
 
   const headers = {
     Authorization: `Bearer ${token}`,
@@ -95,7 +54,9 @@ const handleProfileSubmit = async (e) => {
       const response = await fetch(`${API}/dashboard`, { headers });
       const data = await response.json();
 
-      if (!response.ok) throw new Error(data.message || "Dashboard error");
+      if (!response.ok) {
+        throw new Error(data.message || "Dashboard error");
+      }
 
       setStats(data.stats);
     } catch (err) {
@@ -108,7 +69,9 @@ const handleProfileSubmit = async (e) => {
       const response = await fetch(`${API}/products`, { headers });
       const data = await response.json();
 
-      if (!response.ok) throw new Error(data.message || "Products error");
+      if (!response.ok) {
+        throw new Error(data.message || "Products error");
+      }
 
       setProducts(data.products || []);
     } catch (err) {
@@ -121,7 +84,9 @@ const handleProfileSubmit = async (e) => {
       const response = await fetch(`${API}/profile`, { headers });
       const data = await response.json();
 
-      if (!response.ok) throw new Error(data.message || "Profile error");
+      if (!response.ok) {
+        throw new Error(data.message || "Profile error");
+      }
 
       setProfile(data.profile);
     } catch (err) {
@@ -139,6 +104,55 @@ const handleProfileSubmit = async (e) => {
     loadProducts();
     loadProfile();
   }, []);
+
+  const changeSection = (value) => {
+    setSection(value);
+    setMenuOpen(false);
+    setMessage("");
+    setError("");
+  };
+
+  const handleEditProfile = () => {
+    setProfileForm({
+      name: profile?.name || "",
+      businessName: profile?.businessName || "",
+      email: profile?.email || "",
+      phone: profile?.phone || "",
+      address: profile?.address || "",
+      gstNumber: profile?.gstNumber || "",
+    });
+
+    setIsEditingProfile(true);
+  };
+
+  const handleProfileSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setError("");
+    setMessage("");
+
+    try {
+      const response = await fetch(`${API}/profile`, {
+        method: "PUT",
+        headers,
+        body: JSON.stringify(profileForm),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Profile update failed");
+      }
+
+      setProfile(data.profile || profileForm);
+      setIsEditingProfile(false);
+      setMessage(data.message || "Profile updated successfully!");
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -164,10 +178,12 @@ const handleProfileSubmit = async (e) => {
         throw new Error(data.message || "Product submission failed");
       }
 
-      setMessage(data.message);
+      setMessage(data.message || "Product submitted successfully!");
       setForm(initialForm);
+
       await loadProducts();
       await loadDashboard();
+
       setSection("products");
     } catch (err) {
       setError(err.message);
@@ -183,72 +199,107 @@ const handleProfileSubmit = async (e) => {
     navigate("/login");
   };
 
-  const changeSection = (value) => {
-    setSection(value);
-    setMessage("");
-    setError("");
+  const menuItems = [
+    { id: "dashboard", label: "Dashboard", icon: "📊" },
+    { id: "add", label: "Add Product", icon: "➕" },
+    { id: "products", label: "My Products", icon: "📦" },
+    { id: "profile", label: "My Profile", icon: "👤" },
+  ];
+
+  const headings = {
+    dashboard: "Dashboard",
+    add: "Submit New Product",
+    products: "My Products",
+    profile: "My Profile",
   };
 
   return (
     <div className="wholesaler-layout">
-      <aside className="wholesaler-sidebar">
+
+      {/* SIDEBAR */}
+      <aside
+        className={`wholesaler-sidebar ${
+          menuOpen ? "menu-open" : ""
+        }`}
+      >
         <div className="wholesaler-brand">
           <h2>ShopEasy</h2>
           <p>Supplier Portal</p>
         </div>
 
+        {/* MOBILE CLOSE BUTTON */}
+        <button
+          type="button"
+          className="sidebar-close-btn"
+          onClick={() => setMenuOpen(false)}
+          aria-label="Close sidebar"
+        >
+          ×
+        </button>
+
         <nav>
-          <button
-            className={section === "dashboard" ? "active" : ""}
-            onClick={() => changeSection("dashboard")}
-          >
-            Dashboard
-          </button>
-
-          <button
-            className={section === "add" ? "active" : ""}
-            onClick={() => changeSection("add")}
-          >
-            Add Product
-          </button>
-
-          <button
-            className={section === "products" ? "active" : ""}
-            onClick={() => changeSection("products")}
-          >
-            My Products
-          </button>
-
-          <button
-            className={section === "profile" ? "active" : ""}
-            onClick={() => changeSection("profile")}
-          >
-            My Profile
-          </button>
+          {menuItems.map((item) => (
+            <button
+              key={item.id}
+              className={section === item.id ? "active" : ""}
+              onClick={() => changeSection(item.id)}
+            >
+              <span>{item.icon}</span>
+              {item.label}
+            </button>
+          ))}
         </nav>
 
         <button className="wholesaler-logout" onClick={logout}>
-          Logout
+          🚪 Logout
         </button>
       </aside>
 
+      {/* OVERLAY */}
+      {menuOpen && (
+        <button
+          type="button"
+          className="sidebar-overlay"
+          onClick={() => setMenuOpen(false)}
+          aria-label="Close navigation menu"
+        />
+      )}
+
+      {/* MAIN CONTENT */}
       <main className="wholesaler-main">
+
+        {/* HEADER */}
         <header className="wholesaler-header">
-          <div>
-            <h1>
-              {section === "dashboard" && "Dashboard"}
-              {section === "add" && "Submit New Product"}
-              {section === "products" && "My Products"}
-              {section === "profile" && "My Profile"}
-            </h1>
-            <p>Manage your product supply to ShopEasy</p>
+          <div className="header-left">
+
+            <button
+              type="button"
+              className="hamburger-btn"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-label="Toggle navigation menu"
+              aria-expanded={menuOpen}
+            >
+              {menuOpen ? "✕" : "☰"}
+            </button>
+
+            <div>
+              <h1>{headings[section]}</h1>
+              <p>Manage your product supply to ShopEasy</p>
+            </div>
           </div>
+
           <span className="supplier-badge">WHOLESALER</span>
         </header>
 
-        {message && <div className="supplier-success">{message}</div>}
-        {error && <div className="supplier-error">{error}</div>}
+        {message && (
+          <div className="supplier-success">{message}</div>
+        )}
 
+        {error && (
+          <div className="supplier-error">{error}</div>
+        )}
+
+        {/* DASHBOARD */}
         {section === "dashboard" && (
           <section>
             <div className="supplier-stat-grid">
@@ -256,14 +307,17 @@ const handleProfileSubmit = async (e) => {
                 <span>Total Products</span>
                 <strong>{stats.total}</strong>
               </div>
+
               <div className="supplier-stat">
                 <span>Pending Approval</span>
                 <strong>{stats.pending}</strong>
               </div>
+
               <div className="supplier-stat">
                 <span>Approved Products</span>
                 <strong>{stats.approved}</strong>
               </div>
+
               <div className="supplier-stat">
                 <span>Rejected Products</span>
                 <strong>{stats.rejected}</strong>
@@ -272,10 +326,12 @@ const handleProfileSubmit = async (e) => {
 
             <div className="supplier-welcome">
               <h2>Welcome, {profile?.name || "Wholesaler"}!</h2>
+
               <p>
                 Submit your products for admin review. Once approved,
                 they can be published in the customer store.
               </p>
+
               <button onClick={() => changeSection("add")}>
                 + Submit Product
               </button>
@@ -283,6 +339,7 @@ const handleProfileSubmit = async (e) => {
           </section>
         )}
 
+        {/* ADD PRODUCT */}
         {section === "add" && (
           <section className="supplier-panel">
             <h2>Product Information</h2>
@@ -366,6 +423,7 @@ const handleProfileSubmit = async (e) => {
           </section>
         )}
 
+        {/* MY PRODUCTS */}
         {section === "products" && (
           <section className="supplier-panel">
             <h2>Submitted Products</h2>
@@ -375,16 +433,24 @@ const handleProfileSubmit = async (e) => {
             ) : (
               <div className="supplier-product-list">
                 {products.map((product) => (
-                  <article className="supplier-product" key={product._id}>
+                  <article
+                    className="supplier-product"
+                    key={product._id}
+                  >
                     <img src={product.image} alt={product.name} />
+
                     <div className="supplier-product-info">
                       <h3>{product.name}</h3>
                       <p>Category: {product.category}</p>
                       <p>Supply Price: ₹{product.supplyPrice}</p>
                       <p>Stock: {product.stock}</p>
-                      <span className={`supplier-status ${product.approvalStatus}`}>
+
+                      <span
+                        className={`supplier-status ${product.approvalStatus}`}
+                      >
                         {product.approvalStatus}
                       </span>
+
                       {product.rejectionReason && (
                         <p>Reason: {product.rejectionReason}</p>
                       )}
@@ -396,148 +462,145 @@ const handleProfileSubmit = async (e) => {
           </section>
         )}
 
-     {/*    {section === "profile" && (
+        {/* MY PROFILE */}
+        {section === "profile" && (
           <section className="supplier-panel">
-            <h2>Business Profile</h2>
+            <div className="profile-heading">
+              <h2>Business Profile</h2>
+
+              {!isEditingProfile && profile && (
+                <button
+                  className="edit-profile-btn"
+                  onClick={handleEditProfile}
+                >
+                  ✎ Edit Profile
+                </button>
+              )}
+            </div>
+
             {profile ? (
-              <div className="supplier-profile">
-                <p><strong>Name:</strong> {profile.name}</p>
-                <p><strong>Business:</strong> {profile.businessName || "Not provided"}</p>
-                <p><strong>Email:</strong> {profile.email}</p>
-                <p><strong>Phone:</strong> {profile.phone}</p>
-                <p><strong>Address:</strong> {profile.address}</p>
-                <p><strong>GST:</strong> {profile.gstNumber || "Not provided"}</p>
-              </div>
+              isEditingProfile ? (
+                <form
+                  className="supplier-form profile-edit-form"
+                  onSubmit={handleProfileSubmit}
+                >
+                  <label>Full Name</label>
+                  <input
+                    required
+                    value={profileForm.name}
+                    onChange={(e) =>
+                      setProfileForm({
+                        ...profileForm,
+                        name: e.target.value,
+                      })
+                    }
+                  />
+
+                  <label>Business Name</label>
+                  <input
+                    value={profileForm.businessName}
+                    onChange={(e) =>
+                      setProfileForm({
+                        ...profileForm,
+                        businessName: e.target.value,
+                      })
+                    }
+                  />
+
+                  <label>Email</label>
+                  <input
+                    type="email"
+                    required
+                    value={profileForm.email}
+                    onChange={(e) =>
+                      setProfileForm({
+                        ...profileForm,
+                        email: e.target.value,
+                      })
+                    }
+                  />
+
+                  <label>Phone</label>
+                  <input
+                    value={profileForm.phone}
+                    onChange={(e) =>
+                      setProfileForm({
+                        ...profileForm,
+                        phone: e.target.value,
+                      })
+                    }
+                  />
+
+                  <label>Address</label>
+                  <textarea
+                    value={profileForm.address}
+                    onChange={(e) =>
+                      setProfileForm({
+                        ...profileForm,
+                        address: e.target.value,
+                      })
+                    }
+                  />
+
+                  <label>GST Number</label>
+                  <input
+                    value={profileForm.gstNumber}
+                    onChange={(e) =>
+                      setProfileForm({
+                        ...profileForm,
+                        gstNumber: e.target.value,
+                      })
+                    }
+                  />
+
+                  <div className="profile-action-buttons">
+                    <button type="submit" disabled={loading}>
+                      {loading ? "Saving..." : "Save Changes"}
+                    </button>
+
+                    <button
+                      type="button"
+                      className="cancel-profile-btn"
+                      onClick={() => setIsEditingProfile(false)}
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </form>
+              ) : (
+                <div className="supplier-profile">
+                  <p>
+                    <strong>Name:</strong> {profile.name}
+                  </p>
+
+                  <p>
+                    <strong>Business:</strong>{" "}
+                    {profile.businessName || "Not provided"}
+                  </p>
+
+                  <p>
+                    <strong>Email:</strong> {profile.email}
+                  </p>
+
+                  <p>
+                    <strong>Phone:</strong> {profile.phone}
+                  </p>
+
+                  <p>
+                    <strong>Address:</strong> {profile.address}
+                  </p>
+
+                  <p>
+                    <strong>GST:</strong>{" "}
+                    {profile.gstNumber || "Not provided"}
+                  </p>
+                </div>
+              )
             ) : (
               <p>Loading profile...</p>
             )}
           </section>
-        )} */}
-        {section === "profile" && (
-  <section className="supplier-panel">
-    <div className="profile-heading">
-      <h2>Business Profile</h2>
-
-      {!isEditingProfile && profile && (
-        <button
-          className="edit-profile-btn"
-          onClick={handleEditProfile}
-        >
-          ✎ Edit Profile
-        </button>
-      )}
-    </div>
-
-    {profile ? (
-      isEditingProfile ? (
-        <form
-          className="supplier-form profile-edit-form"
-          onSubmit={handleProfileSubmit}
-        >
-          <label>Full Name</label>
-          <input
-            required
-            value={profileForm.name}
-            onChange={(e) =>
-              setProfileForm({
-                ...profileForm,
-                name: e.target.value,
-              })
-            }
-          />
-
-          <label>Business Name</label>
-          <input
-            value={profileForm.businessName}
-            onChange={(e) =>
-              setProfileForm({
-                ...profileForm,
-                businessName: e.target.value,
-              })
-            }
-          />
-
-          <label>Email</label>
-          <input
-            type="email"
-            required
-            value={profileForm.email}
-            onChange={(e) =>
-              setProfileForm({
-                ...profileForm,
-                email: e.target.value,
-              })
-            }
-          />
-
-          <label>Phone</label>
-          <input
-            value={profileForm.phone}
-            onChange={(e) =>
-              setProfileForm({
-                ...profileForm,
-                phone: e.target.value,
-              })
-            }
-          />
-
-          <label>Address</label>
-          <textarea
-            value={profileForm.address}
-            onChange={(e) =>
-              setProfileForm({
-                ...profileForm,
-                address: e.target.value,
-              })
-            }
-          />
-
-          <label>GST Number</label>
-          <input
-            value={profileForm.gstNumber}
-            onChange={(e) =>
-              setProfileForm({
-                ...profileForm,
-                gstNumber: e.target.value,
-              })
-            }
-          />
-
-          <div className="profile-action-buttons">
-            <button type="submit" disabled={loading}>
-              {loading ? "Saving..." : "Save Changes"}
-            </button>
-
-            <button
-              type="button"
-              className="cancel-profile-btn"
-              onClick={() => setIsEditingProfile(false)}
-            >
-              Cancel
-            </button>
-          </div>
-        </form>
-      ) : (
-        <div className="supplier-profile">
-          <p><strong>Name:</strong> {profile.name}</p>
-          <p>
-            <strong>Business:</strong>{" "}
-            {profile.businessName || "Not provided"}
-          </p>
-          <p><strong>Email:</strong> {profile.email}</p>
-          <p><strong>Phone:</strong> {profile.phone}</p>
-          <p><strong>Address:</strong> {profile.address}</p>
-          <p>
-            <strong>GST:</strong>{" "}
-            {profile.gstNumber || "Not provided"}
-          </p>
-        </div>
-      )
-    ) : (
-      <p>Loading profile...</p>
-    )}
-  </section>
-)}
+        )}
       </main>
     </div>
   );

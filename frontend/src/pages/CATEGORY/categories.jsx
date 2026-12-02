@@ -51,7 +51,7 @@ const Categories = () => {
 
   return (
     <section className="categories">
-      <h2>Shop by Category</h2>
+      
 
       <div className="category-container">
         {categories.map((category) => (

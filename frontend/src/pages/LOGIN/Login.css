@@ -1,3 +1,8 @@
+
+/* ==========================================
+   RESPONSIVE LOGIN PAGE
+========================================== */
+
 * {
   margin: 0;
   padding: 0;
@@ -8,106 +13,161 @@ body {
   font-family: Arial, sans-serif;
 }
 
+/* ==========================================
+   LOGIN PAGE
+========================================== */
+
 .login-page {
+  width: 100%;
   min-height: 100vh;
+  min-height: 100dvh;
   background-color: #f5f5f5;
 
   display: flex;
   justify-content: center;
   align-items: center;
+
+  padding: 30px 15px;
+  overflow-x: clip;
 }
 
+/* ==========================================
+   LOGIN BOX
+========================================== */
+
 .login-box {
-  width: 400px;
+  width: 100%;
+  max-width: 400px;
+  min-width: 0;
+
   background-color: white;
   padding: 40px;
-  border-radius: 12px;
 
+  border-radius: 12px;
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
 }
 
-/* Logo */
+/* ==========================================
+   LOGO
+========================================== */
 
-.logo {
+.login-box .logo {
   text-align: center;
-  font-size: 30px;
+  font-size: clamp(25px, 5vw, 30px);
   font-weight: bold;
   color: #222;
   margin-bottom: 20px;
 }
 
-.logo span {
+.login-box .logo span {
   color: #ff6b00;
 }
 
-/* Heading */
+/* ==========================================
+   HEADING
+========================================== */
 
-h2 {
+.login-box h2 {
   text-align: center;
   font-size: 25px;
   margin-bottom: 8px;
+  color: #222;
 }
 
-.subtitle {
+.login-box .subtitle {
   text-align: center;
   color: #777;
+  font-size: 14px;
+  line-height: 1.6;
   margin-bottom: 30px;
 }
 
-/* Input */
+/* ==========================================
+   INPUT GROUP
+========================================== */
 
-.input-group {
+.login-box .input-group {
+  width: 100%;
+  min-width: 0;
   margin-bottom: 20px;
 }
 
-.input-group label {
+.login-box .input-group label {
   display: block;
   margin-bottom: 7px;
+  font-size: 14px;
   font-weight: bold;
+  color: #333;
 }
 
-.input-group input {
+.login-box .input-group input {
+  display: block;
   width: 100%;
+  min-width: 0;
+  height: 45px;
+
   padding: 12px;
+
   border: 1px solid #ccc;
   border-radius: 6px;
+
   font-size: 15px;
   outline: none;
+  transition: border-color 0.2s;
 }
 
-.input-group input:focus {
+.login-box .input-group input:focus {
   border-color: #ff6b00;
 }
 
-/* Remember & Forgot */
+/* ==========================================
+   REMEMBER & FORGOT PASSWORD
+========================================== */
 
-.options {
+.login-box .options {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
 
-  font-size: 14px;
+  gap: 10px;
+
+  font-size: 13px;
   margin-bottom: 25px;
 }
 
-.options label {
+.login-box .options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   color: #555;
 }
 
-.options input {
-  margin-right: 5px;
+.login-box .options input {
+  margin: 0;
+  accent-color: #ff6b00;
 }
 
-.options a {
+.login-box .options a {
   color: #ff6b00;
   text-decoration: none;
+  white-space: nowrap;
 }
 
-/* Login Button */
+.login-box .options a:hover {
+  text-decoration: underline;
+}
 
-button {
+/* ==========================================
+   LOGIN BUTTON
+========================================== */
+
+.login-box button:not(.captcha-refresh) {
+  display: block;
   width: 100%;
-  padding: 13px;
+  min-height: 46px;
+
+  padding: 12px;
 
   background-color: #ff6b00;
   color: white;
@@ -119,57 +179,65 @@ button {
   font-weight: bold;
 
   cursor: pointer;
+  transition: background 0.2s ease;
 }
 
-button:hover {
+.login-box button:not(.captcha-refresh):hover {
   background-color: #e85d00;
 }
 
-/* Sign Up */
+/* ==========================================
+   SIGN UP
+========================================== */
 
-.signup {
+.login-box .signup {
   text-align: center;
   margin-top: 25px;
   color: #666;
+  font-size: 14px;
+  line-height: 1.6;
 }
 
-.signup a {
+.login-box .signup a {
   color: #ff6b00;
   text-decoration: none;
   font-weight: bold;
 }
 
-/* Mobile */
-
-@media (max-width: 500px) {
-  .login-box {
-    width: 90%;
-    padding: 30px 20px;
-  }
+.login-box .signup a:hover {
+  text-decoration: underline;
 }
 
+/* ==========================================
+   CAPTCHA
+========================================== */
 
-/* CAPTCHA */
-
-.captcha-group {
+.login-box .captcha-group {
+  width: 100%;
+  min-width: 0;
   margin-bottom: 20px;
 }
 
-.captcha-box {
-  width: 150px;
-  height: 45px;
-  background-color: #f1f1f1;
-  border: 1px solid #ccc;
-  border-radius: 6px;
+/* CAPTCHA BOX */
 
+.login-box .captcha-box {
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
-  margin-right: 8px;
+  width: 150px;
+  max-width: calc(100% - 60px);
+  height: 45px;
+
+  background-color: #f1f1f1;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+
+  margin-right: 5px;
+  vertical-align: middle;
 }
 
-.captcha-box span {
+.login-box .captcha-box span {
   font-size: 22px;
   font-weight: bold;
   letter-spacing: 5px;
@@ -177,10 +245,19 @@ button:hover {
   user-select: none;
 }
 
-.captcha-refresh {
+/* CAPTCHA REFRESH */
+
+.login-box .captcha-refresh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
   width: 45px;
+  min-width: 45px;
   height: 45px;
+
   padding: 0;
+
   background-color: #e85d00;
   color: white;
 
@@ -189,20 +266,24 @@ button:hover {
 
   font-size: 22px;
   cursor: pointer;
-
-  vertical-align: top;
+  vertical-align: middle;
 }
 
-.captcha-refresh:hover {
-  background-color:  #0aa6f4 ;
- 
+.login-box .captcha-refresh:hover {
+  background-color: #0aa6f4;
 }
 
-.captcha-group input {
+/* CAPTCHA INPUT */
+
+.login-box .captcha-group input {
+  display: block;
   width: 100%;
-  margin-top: 10px;
+  min-width: 0;
+  height: 45px;
 
+  margin-top: 10px;
   padding: 12px;
+
   border: 1px solid #ccc;
   border-radius: 6px;
 
@@ -210,6 +291,147 @@ button:hover {
   outline: none;
 }
 
-.captcha-group input:focus {
+.login-box .captcha-group input:focus {
   border-color: #ff6b00;
+}
+
+/* ==========================================
+   TABLETS
+========================================== */
+
+@media (max-width: 768px) {
+  .login-page {
+    padding: 25px 18px;
+  }
+
+  .login-box {
+    max-width: 420px;
+    padding: 35px 30px;
+  }
+
+  .login-box h2 {
+    font-size: 23px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 500px) {
+  .login-page {
+    align-items: center;
+    padding: 20px 14px;
+  }
+
+  .login-box {
+    width: 100%;
+    max-width: 420px;
+    padding: 30px 22px;
+    border-radius: 10px;
+  }
+
+  .login-box .logo {
+    font-size: 27px;
+  }
+
+  .login-box h2 {
+    font-size: 22px;
+  }
+
+  .login-box .subtitle {
+    font-size: 13px;
+    margin-bottom: 24px;
+  }
+
+  .login-box .input-group input {
+    height: 44px;
+    font-size: 14px;
+  }
+
+  .login-box .options {
+    font-size: 12px;
+    gap: 9px;
+  }
+
+  .login-box button:not(.captcha-refresh) {
+    min-height: 44px;
+    font-size: 15px;
+  }
+
+  .login-box .signup {
+    font-size: 13px;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 380px) {
+  .login-page {
+    padding: 15px 10px;
+  }
+
+  .login-box {
+    padding: 25px 17px;
+  }
+
+  .login-box .logo {
+    font-size: 25px;
+  }
+
+  .login-box h2 {
+    font-size: 20px;
+  }
+
+  .login-box .options {
+    font-size: 11px;
+  }
+
+  .login-box .captcha-box {
+    width: 130px;
+  }
+
+  .login-box .captcha-box span {
+    font-size: 19px;
+    letter-spacing: 4px;
+  }
+}
+
+/* ==========================================
+   EXTRA SMALL DEVICES
+========================================== */
+
+@media (max-width: 320px) {
+  .login-box {
+    padding: 22px 13px;
+  }
+
+  .login-box .options {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .login-box .captcha-box {
+    width: 125px;
+  }
+
+  .login-box .captcha-refresh {
+    width: 40px;
+    min-width: 40px;
+    height: 45px;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .login-box *,
+  .login-box *::before,
+  .login-box *::after {
+    transition: none !important;
+  }
 }

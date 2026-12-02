@@ -1,22 +1,25 @@
 
 /* ==========================================
-   PREMIUM PROFILE DASHBOARD
+   PREMIUM RESPONSIVE PROFILE DASHBOARD
+   ALL DEVICES
 ========================================== */
 
+.profile-page,
+.profile-page * {
+  box-sizing: border-box;
+}
+
 .profile-page {
+  width: 100%;
   min-height: 100vh;
   padding: 45px 20px 65px;
   background: #f4f6fb;
   font-family: "Segoe UI", Arial, sans-serif;
   color: #202942;
-  box-sizing: border-box;
-}
-
-.profile-page * {
-  box-sizing: border-box;
 }
 
 .profile-container {
+  width: 100%;
   max-width: 1000px;
   margin: 0 auto;
 }
@@ -41,6 +44,7 @@
   margin: 0;
   color: #7b8499;
   font-size: 14px;
+  line-height: 1.7;
 }
 
 /* ==========================================
@@ -49,6 +53,8 @@
 
 .profile-card,
 .account-card {
+  width: 100%;
+  min-width: 0;
   padding: 28px;
   margin-bottom: 22px;
   background: #ffffff;
@@ -70,6 +76,7 @@
 .profile-top {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 18px;
   padding-bottom: 25px;
   border-bottom: 1px solid #edf0f5;
@@ -97,6 +104,7 @@
   color: #202942;
   font-size: 22px;
   font-weight: 750;
+  overflow-wrap: anywhere;
 }
 
 .profile-top small {
@@ -112,11 +120,15 @@
 ========================================== */
 
 .profile-page button {
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 8px 15px;
   border: none;
-  padding: 11px 19px;
   border-radius: 8px;
   font-family: inherit;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.25s ease;
@@ -127,7 +139,10 @@
   cursor: not-allowed;
 }
 
+/* EDIT BUTTON */
+
 .profile-page .edit-btn {
+  flex-shrink: 0;
   background: #f0efff;
   color: #5145cd;
   border: 1px solid #e3e0ff;
@@ -178,6 +193,7 @@
 .detail-box strong {
   display: block;
   overflow-wrap: anywhere;
+  word-break: break-word;
   color: #29334e;
   font-size: 14px;
   font-weight: 700;
@@ -198,12 +214,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 18px;
   padding: 19px 0;
   border-top: 1px solid #edf0f5;
 }
 
 .setting-item p {
+  flex: 1;
   min-width: 0;
   margin: 0;
 }
@@ -220,6 +238,7 @@
   margin: 0;
   font-size: 12px;
   font-weight: 400;
+  line-height: 1.6;
 }
 
 /* LOGOUT BUTTON */
@@ -245,6 +264,7 @@
   display: flex;
   flex-direction: column;
   gap: 11px;
+  width: 100%;
   padding: 24px 0;
 }
 
@@ -258,6 +278,7 @@
 .profile-form input,
 .profile-form textarea {
   width: 100%;
+  max-width: 100%;
   padding: 13px 15px;
   background: #fafbfe;
   color: #25304a;
@@ -292,7 +313,7 @@
   align-self: flex-start;
   min-width: 140px;
   margin-top: 12px;
-  padding: 13px 23px;
+  padding: 11px 23px;
   background: linear-gradient(135deg, #5145cd, #7769e8);
   color: #ffffff;
   border: none;
@@ -311,6 +332,7 @@
 ========================================== */
 
 .password-form {
+  width: 100%;
   margin: 12px 0;
   padding: 20px 0;
   border-top: 1px solid #edf0f5;
@@ -323,11 +345,14 @@
 
 .profile-success,
 .profile-error {
+  width: 100%;
   padding: 14px 17px;
   margin-bottom: 17px;
   border-radius: 9px;
   font-size: 13px;
   font-weight: 600;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
 .profile-success {
@@ -343,12 +368,22 @@
 }
 
 /* ==========================================
+   LARGE LAPTOP
+========================================== */
+
+@media (min-width: 1400px) {
+  .profile-container {
+    max-width: 1100px;
+  }
+}
+
+/* ==========================================
    TABLET
 ========================================== */
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .profile-page {
-    padding: 35px 18px;
+    padding: 35px 20px 50px;
   }
 
   .profile-container {
@@ -361,7 +396,7 @@
   }
 
   .profile-header h1 {
-    font-size: 28px;
+    font-size: 29px;
   }
 }
 
@@ -384,7 +419,6 @@
 
   .profile-header p {
     font-size: 12px;
-    line-height: 1.6;
   }
 
   .profile-card,
@@ -395,15 +429,15 @@
   }
 
   .profile-top {
-    gap: 13px;
+    gap: 12px;
     padding-bottom: 20px;
   }
 
   .profile-avatar {
-    width: 57px;
-    height: 57px;
-    font-size: 22px;
-    border-radius: 16px;
+    width: 55px;
+    height: 55px;
+    font-size: 21px;
+    border-radius: 15px;
   }
 
   .profile-top h2 {
@@ -412,10 +446,6 @@
 
   .profile-top small {
     font-size: 11px;
-  }
-
-  .profile-page .edit-btn {
-    width: 100%;
   }
 
   .profile-details {
@@ -437,7 +467,6 @@
   }
 
   .setting-item {
-    align-items: flex-start;
     gap: 12px;
     padding: 16px 0;
   }
@@ -447,12 +476,6 @@
   }
 
   .setting-item span {
-    font-size: 11px;
-    line-height: 1.5;
-  }
-
-  .profile-page .logout-btn {
-    padding: 9px 13px;
     font-size: 11px;
   }
 
@@ -469,6 +492,7 @@
 
   .profile-page .save-btn {
     width: 100%;
+    max-width: 100%;
   }
 
   .password-form {
@@ -476,15 +500,13 @@
   }
 }
 
-/* SMALL MOBILE */
+/* ==========================================
+   SMALL MOBILE
+========================================== */
 
 @media (max-width: 380px) {
-  .profile-top {
-    flex-wrap: wrap;
-  }
-
-  .profile-top h2 {
-    font-size: 16px;
+  .profile-page {
+    padding: 20px 10px 30px;
   }
 
   .profile-card,
@@ -492,59 +514,44 @@
     padding: 14px;
   }
 
+  .profile-header h1 {
+    font-size: 23px;
+  }
+
+  .profile-top {
+    gap: 10px;
+  }
+
+  .profile-avatar {
+    width: 48px;
+    height: 48px;
+    font-size: 19px;
+  }
+
+  .profile-top h2 {
+    font-size: 15px;
+  }
+
   .setting-item {
-    flex-wrap: wrap;
+    gap: 10px;
   }
 }
 
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
 
-/* FIX PROFILE BUTTON SIZE AND OVERRIDE GLOBAL CSS */
-
-.profile-page button,
-.profile-page .edit-btn,
-.profile-page .save-btn,
-.profile-page .logout-btn {
-  width: auto !important;
-  min-width: 0 !important;
-  max-width: fit-content !important;
-  height: 36px !important;
-  min-height: 36px !important;
-  padding: 7px 13px !important;
-  margin: 0;
-  font-size: 12px !important;
-  line-height: 1.2 !important;
-  font-weight: 600 !important;
-  white-space: nowrap;
-  flex: 0 0 auto;
-}
-
-/* SAVE BUTTON */
-
-.profile-page .save-btn {
-  margin-top: 10px !important;
-  height: 38px !important;
-}
-
-/* MOBILE */
-
-@media (max-width: 600px) {
-  .profile-page button,
-  .profile-page .edit-btn,
-  .profile-page .logout-btn {
-    height: 33px !important;
-    min-height: 33px !important;
-    padding: 6px 11px !important;
-    font-size: 11px !important;
+@media (prefers-reduced-motion: reduce) {
+  .profile-card,
+  .account-card,
+  .detail-box,
+  .profile-page button {
+    transition: none;
   }
 
-  .profile-page .edit-btn {
-    width: auto !important;
-  }
-
-  .profile-page .save-btn {
-    width: 100% !important;
-    max-width: 100% !important;
-    height: 38px !important;
+  .profile-card:hover,
+  .account-card:hover,
+  .profile-page button:hover {
+    transform: none;
   }
 }
-

@@ -1,8 +1,22 @@
 
+/* =========================================
+   MANAGE WHOLESALERS - RESPONSIVE CSS
+   ========================================= */
+
 .manage-wholesalers {
   width: 100%;
+  min-width: 0;
   color: #202938;
+  box-sizing: border-box;
 }
+
+.manage-wholesalers *,
+.manage-wholesalers *::before,
+.manage-wholesalers *::after {
+  box-sizing: border-box;
+}
+
+/* PAGE HEADER */
 
 .wholesaler-page-header,
 .wholesaler-list-header {
@@ -19,17 +33,22 @@
 
 .wholesaler-page-header h1 {
   margin: 0 0 8px;
-  font-size: 28px;
+  font-size: clamp(22px, 3vw, 28px);
+  line-height: 1.3;
 }
 
 .wholesaler-page-header p,
 .wholesaler-list-header p {
   margin: 0;
   color: #6b7280;
+  line-height: 1.5;
 }
+
+/* BUTTONS */
 
 .wholesaler-refresh-btn,
 .wholesaler-form-actions button {
+  min-height: 42px;
   border: 0;
   border-radius: 7px;
   padding: 11px 17px;
@@ -37,23 +56,30 @@
   color: #fff;
   cursor: pointer;
   font-weight: 600;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .wholesaler-refresh-btn:hover,
 .wholesaler-form-actions button:hover {
-  background: #1769aa;
-  transform: translateY(-3px);
-  box-shadow: 0 5px 12px rgba(23, 105, 170, 0.3);
+  background: #12578f;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(23, 105, 170, 0.2);
 }
 
 .wholesaler-refresh-btn:disabled,
 .wholesaler-form-actions button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
 }
+
+/* CARDS */
 
 .wholesaler-form-card,
 .wholesaler-list-card {
+  width: 100%;
+  min-width: 0;
   margin-bottom: 24px;
   padding: 24px;
   background: #fff;
@@ -68,6 +94,8 @@
   font-size: 21px;
 }
 
+/* FORM */
+
 .wholesaler-form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -78,6 +106,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
   font-size: 14px;
   font-weight: 600;
 }
@@ -85,8 +114,9 @@
 .wholesaler-form-grid input,
 .wholesaler-form-grid textarea,
 .wholesaler-search {
+  display: block;
   width: 100%;
-  box-sizing: border-box;
+  min-width: 0;
   padding: 11px 12px;
   border: 1px solid #d1d5db;
   border-radius: 7px;
@@ -106,11 +136,14 @@
 
 .wholesaler-form-grid textarea {
   resize: vertical;
+  min-height: 90px;
 }
 
 .full-width-field {
   grid-column: 1 / -1;
 }
+
+/* FORM ACTIONS */
 
 .wholesaler-form-actions {
   display: flex;
@@ -122,6 +155,12 @@
 .wholesaler-form-actions .wholesaler-cancel-btn {
   background: #6b7280;
 }
+
+.wholesaler-form-actions .wholesaler-cancel-btn:hover {
+  background: #4b5563;
+}
+
+/* ALERTS */
 
 .wholesaler-alert {
   margin-bottom: 18px;
@@ -142,53 +181,77 @@
   border: 1px solid #bbf7d0;
 }
 
+/* LIST HEADER */
+
 .wholesaler-list-header {
   margin-bottom: 20px;
 }
 
 .wholesaler-list-header h2 {
-  margin-bottom: 6px;
+  margin: 0 0 6px;
 }
 
 .wholesaler-search {
   max-width: 320px;
 }
 
+/* TABLE - KEEP DETAILS IN ONE LINE */
+
 .wholesaler-table-wrapper {
   width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
 }
 
 .wholesaler-table {
   width: 100%;
+  min-width: 950px;
   border-collapse: collapse;
   text-align: left;
   font-size: 14px;
+  white-space: nowrap;
 }
 
 .wholesaler-table th,
 .wholesaler-table td {
-  padding: 14px 12px;
+  padding: 14px 16px;
   border-bottom: 1px solid #e5e7eb;
   vertical-align: middle;
+  white-space: nowrap;
 }
 
 .wholesaler-table th {
   background: #f9fafb;
   color: #4b5563;
-  white-space: nowrap;
+  font-weight: 700;
 }
 
 .wholesaler-table td {
-  overflow-wrap: anywhere;
+  color: #374151;
 }
 
+/* Keep individual wholesaler details on one line */
+.wholesaler-table td,
+.wholesaler-table th {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+/* STATUS */
+
 .wholesaler-status {
-  display: inline-block;
-  padding: 5px 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
   border-radius: 20px;
   font-size: 12px;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .wholesaler-status.active {
@@ -201,20 +264,27 @@
   background: #fee2e2;
 }
 
+/* ROW ACTIONS */
+
 .wholesaler-row-actions {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
+  flex-wrap: nowrap;
   gap: 8px;
+  white-space: nowrap;
 }
 
 .wholesaler-row-actions button {
+  flex-shrink: 0;
   border: 0;
   border-radius: 5px;
-  padding: 7px 10px;
+  padding: 8px 11px;
   color: #fff;
   cursor: pointer;
   font-size: 12px;
   font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.2s ease;
 }
 
 .edit-wholesaler-btn {
@@ -237,31 +307,97 @@
   background: #15803d !important;
 }
 
+.activate-wholesaler-btn:hover {
+  background: #166534 !important;
+}
+
+/* EMPTY STATE */
+
 .wholesaler-empty-state {
   padding: 24px 10px;
   color: #6b7280;
   text-align: center;
 }
 
-@media (max-width: 700px) {
+/* TABLET */
+
+@media (max-width: 1024px) {
   .wholesaler-form-card,
   .wholesaler-list-card {
-    padding: 16px;
+    padding: 20px;
+  }
+
+  .wholesaler-form-grid {
+    gap: 15px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .wholesaler-page-header {
+    align-items: flex-start;
+  }
+
+  .wholesaler-page-header h1 {
+    font-size: 23px;
+  }
+
+  .wholesaler-refresh-btn {
+    width: 100%;
+  }
+
+  .wholesaler-form-card,
+  .wholesaler-list-card {
+    padding: 15px;
+    margin-bottom: 16px;
   }
 
   .wholesaler-form-grid {
     grid-template-columns: 1fr;
+    gap: 14px;
   }
 
   .full-width-field {
     grid-column: auto;
   }
 
-  .wholesaler-page-header h1 {
-    font-size: 24px;
+  .wholesaler-list-header {
+    align-items: stretch;
+    flex-direction: column;
   }
 
   .wholesaler-search {
     max-width: none;
+  }
+
+  .wholesaler-form-actions {
+    flex-direction: column;
+  }
+
+  .wholesaler-form-actions button {
+    width: 100%;
+  }
+
+  .wholesaler-table {
+    min-width: 900px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 400px) {
+  .wholesaler-page-header h1 {
+    font-size: 21px;
+  }
+
+  .wholesaler-form-card,
+  .wholesaler-list-card {
+    padding: 12px;
+  }
+
+  .wholesaler-form-card h2,
+  .wholesaler-list-card h2 {
+    font-size: 18px;
   }
 }

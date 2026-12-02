@@ -1,15 +1,19 @@
 
 /* ==========================================
-   PREMIUM LIGHT THEME E-COMMERCE HOMEPAGE
+   PREMIUM RESPONSIVE E-COMMERCE HOMEPAGE
 ========================================== */
+
+.home,
+.home * {
+  box-sizing: border-box;
+}
 
 .home {
   width: 100%;
   min-height: 100vh;
-  box-sizing: border-box;
   background: #f8faff;
   font-family: "Segoe UI", Arial, sans-serif;
-  overflow: hidden;
+  overflow-x: clip;
 }
 
 /* ==========================================
@@ -21,11 +25,11 @@
   width: 100%;
   min-height: 540px;
   padding: 75px 8%;
-  box-sizing: border-box;
 
   display: flex;
   justify-content: center;
   align-items: center;
+
   text-align: left;
 
   background:
@@ -36,7 +40,7 @@
   overflow: hidden;
 }
 
-/* Decorative circles */
+/* DECORATIVE CIRCLES */
 
 .hero::before {
   content: "";
@@ -50,6 +54,7 @@
   opacity: 0.55;
   filter: blur(2px);
   animation: lightFloat 7s ease-in-out infinite;
+  pointer-events: none;
 }
 
 .hero::after {
@@ -63,6 +68,7 @@
   background: linear-gradient(135deg, #fbcfe8, #fed7aa);
   opacity: 0.6;
   animation: lightFloat 5s ease-in-out infinite reverse;
+  pointer-events: none;
 }
 
 /* HERO CONTENT */
@@ -80,12 +86,12 @@
 .hero h1 {
   max-width: 720px;
   margin: 0 0 22px;
-
   color: #172554;
-  font-size: clamp(40px, 5.5vw, 62px);
+  font-size: clamp(32px, 5.5vw, 62px);
   font-weight: 900;
   letter-spacing: -2px;
   line-height: 1.15;
+  overflow-wrap: anywhere;
 }
 
 /* DESCRIPTION */
@@ -93,9 +99,8 @@
 .hero p {
   max-width: 570px;
   margin: 0 0 32px;
-
   color: #64748b;
-  font-size: 18px;
+  font-size: clamp(14px, 1.5vw, 18px);
   line-height: 1.85;
 }
 
@@ -105,7 +110,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
+  max-width: 100%;
   padding: 15px 33px;
 
   color: #ffffff;
@@ -119,7 +124,6 @@
   border: none;
 
   box-shadow: 0 9px 22px rgba(99, 102, 241, 0.22);
-
   transition: all 0.3s ease;
 }
 
@@ -154,10 +158,10 @@
 
 .features {
   position: relative;
+  width: 100%;
   padding: 75px 7%;
   text-align: center;
   background: #ffffff;
-  box-sizing: border-box;
 }
 
 /* SECTION TITLE */
@@ -165,7 +169,7 @@
 .features h2 {
   margin: 0 0 15px;
   color: #172554;
-  font-size: 36px;
+  font-size: clamp(25px, 3vw, 36px);
   font-weight: 850;
   letter-spacing: -1px;
 }
@@ -173,11 +177,12 @@
 /* FEATURE CONTAINER */
 
 .feature-container {
+  width: 100%;
   max-width: 1150px;
   margin: 45px auto 0;
 
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 25px;
 }
 
@@ -185,6 +190,7 @@
 
 .feature-card {
   position: relative;
+  min-width: 0;
   min-height: 175px;
   padding: 35px 25px;
 
@@ -198,8 +204,6 @@
   overflow: hidden;
 }
 
-/* DECORATIVE BACKGROUND */
-
 .feature-card::before {
   content: "";
   position: absolute;
@@ -207,11 +211,9 @@
   height: 115px;
   top: -55px;
   right: -40px;
-
   border-radius: 50%;
   background: #ede9fe;
   opacity: 0.65;
-
   transition: all 0.35s ease;
 }
 
@@ -259,10 +261,10 @@
 .feature-card h3 {
   position: relative;
   margin: 0 0 15px;
-
   color: #4f46e5;
   font-size: 21px;
   font-weight: 800;
+  overflow-wrap: anywhere;
 }
 
 .feature-card:nth-child(2) h3 {
@@ -278,18 +280,31 @@
 .feature-card p {
   position: relative;
   margin: 0;
-
   color: #64748b;
   font-size: 14px;
   line-height: 1.8;
+  overflow-wrap: anywhere;
 }
 
 /* ==========================================
-   TABLET RESPONSIVE
+   LARGE LAPTOPS
+========================================== */
+
+@media (min-width: 1200px) {
+  .hero {
+    min-height: 560px;
+  }
+
+  .feature-container {
+    gap: 30px;
+  }
+}
+
+/* ==========================================
+   TABLETS AND SMALL LAPTOPS
 ========================================== */
 
 @media (max-width: 950px) {
-
   .hero {
     min-height: 470px;
     padding: 60px 6%;
@@ -308,7 +323,8 @@
   }
 
   .feature-container {
-    gap: 17px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
   }
 
   .feature-card {
@@ -317,11 +333,10 @@
 }
 
 /* ==========================================
-   MOBILE RESPONSIVE
+   MOBILE
 ========================================== */
 
-@media (max-width: 768px) {
-
+@media (max-width: 600px) {
   .hero {
     min-height: 420px;
     padding: 50px 20px;
@@ -349,12 +364,12 @@
   }
 
   .hero h1 {
-    font-size: 36px;
+    font-size: clamp(28px, 8vw, 36px);
     letter-spacing: -1px;
   }
 
   .hero p {
-    font-size: 15px;
+    font-size: 14px;
     line-height: 1.75;
   }
 
@@ -364,11 +379,11 @@
   }
 
   .features {
-    padding: 50px 18px;
+    padding: 45px 16px;
   }
 
   .features h2 {
-    font-size: 28px;
+    font-size: 27px;
   }
 
   .feature-container {
@@ -379,12 +394,16 @@
 
   .feature-card {
     min-height: auto;
-    padding: 28px 22px;
+    padding: 27px 20px;
     border-radius: 15px;
   }
 
   .feature-card h3 {
     font-size: 19px;
+  }
+
+  .feature-card p {
+    font-size: 13px;
   }
 }
 
@@ -393,22 +412,30 @@
 ========================================== */
 
 @media (max-width: 380px) {
-
   .hero {
     min-height: 380px;
     padding: 40px 15px;
   }
 
   .hero h1 {
-    font-size: 30px;
+    font-size: 29px;
   }
 
   .hero p {
-    font-size: 14px;
+    font-size: 13px;
+  }
+
+  .shop-btn {
+    padding: 12px 23px;
+    font-size: 13px;
+  }
+
+  .features {
+    padding: 35px 12px;
   }
 
   .features h2 {
-    font-size: 25px;
+    font-size: 24px;
   }
 
   .feature-card {
@@ -416,7 +443,31 @@
   }
 }
 
-/* ACCESSIBILITY */
+/* ==========================================
+   EXTRA SMALL SCREENS
+========================================== */
+
+@media (max-width: 320px) {
+  .hero h1 {
+    font-size: 26px;
+  }
+
+  .hero {
+    padding: 35px 12px;
+  }
+
+  .features h2 {
+    font-size: 22px;
+  }
+
+  .feature-card h3 {
+    font-size: 17px;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
 
 @media (prefers-reduced-motion: reduce) {
   .hero::before,

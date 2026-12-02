@@ -1,3 +1,4 @@
+
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import "./navbar.css";
@@ -6,146 +7,213 @@ export function Navbar() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const [isLoggedIn, setIsLoggedIn] = useState(!!localStorage.getItem("token"));
+  const [isLoggedIn, setIsLoggedIn] = useState(
+    !!localStorage.getItem("token")
+  );
 
   const [search, setSearch] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
 
+  // Check login status
   useEffect(() => {
     setIsLoggedIn(!!localStorage.getItem("token"));
   }, [location]);
 
+  // Update search from URL
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     setSearch(params.get("search") || "");
   }, [location.search]);
 
+  // Close sidebar after navigation
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname]);
+
+  // Prevent background scrolling
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
+
+  // Close sidebar using Escape
+  useEffect(() => {
+    const handleEscape = (e) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleEscape);
+
+    return () => {
+      window.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
+
+  // Search functionality
   const handleSearch = (e) => {
     const value = e.target.value;
+
     setSearch(value);
 
     navigate(
       value.trim()
         ? `/products?search=${encodeURIComponent(value)}`
         : "/products",
-      { replace: true },
+      { replace: true }
     );
   };
-  return (
-    <nav className="navbar">
-      <h3 id="logo">ShopEasy</h3>
 
-      {/* Existing Navbar Search Bar */}
-      <form className="search-box" onSubmit={handleSearch}>
-        <input
-          type="text"
-          placeholder="Search products..."
-          value={search}
-          onChange={handleSearch}
-        />
-        <button type="submit">Search</button>
-      </form>
+  const submitSearch = (e) => {
+    e.preventDefault();
 
-      <NavLink to="/" end>
-        HOME
-      </NavLink>
-      <NavLink to="/products">PRODUCTS</NavLink>
-      <NavLink to="/category">CATEGORIES</NavLink>
-      <NavLink to="/cart">CART</NavLink>
+    navigate(
+      search.trim()
+        ? `/products?search=${encodeURIComponent(search)}`
+        : "/products"
+    );
+  };
 
-      {isLoggedIn && (
-        <>
-          <NavLink to="/profile">MY PROFILE</NavLink>
-          <NavLink to="/orders">MY ORDERS</NavLink>
-        </>
-      )}
-
-      {!isLoggedIn && <NavLink to="/auth">LOGIN / REGISTER</NavLink>}
-
-      <NavLink to="/help">HELP</NavLink>
-    </nav>
-  );
-}
-
-/* import { NavLink, useLocation } from "react-router-dom";
-import { useEffect, useState } from "react";
-import "./navbar.css";
-
-export function Navbar() {
-  const location = useLocation();
-
-  const [isLoggedIn, setIsLoggedIn] = useState(
-    !!localStorage.getItem("token")
-  );
-
-  useEffect(() => {
-    const token = localStorage.getItem("token");
-
-    console.log("NAVBAR TOKEN:", token);
-
-    setIsLoggedIn(!!token);
-  }, [location]);
+  const closeMenu = () => {
+    setMenuOpen(false);
+  };
 
   return (
-    <nav className="navbar">
+    <>
+      {/* MAIN NAVBAR */}
+      <nav className="navbar">
 
-      <h3 id="logo">ShopEasy</h3>
+        {/* LOGO */}
+        <h3 id="logo">ShopEasy</h3>
 
-      <div className="search-box">
-        <input
-          type="text"
-          placeholder="Search products..."
-        />
+        {/* SEARCH BAR */}
+        <form className="search-box" onSubmit={submitSearch}>
+          <input
+            type="text"
+            placeholder="Search products..."
+            value={search}
+            onChange={handleSearch}
+          />
 
-        <button type="button">
-          Search
+          <button type="submit">
+            Search
+          </button>
+        </form>
+
+        {/* DESKTOP LINKS */}
+        <div className="navbar-links">
+
+          <NavLink to="/" end>HOME</NavLink>
+
+          <NavLink to="/products">PRODUCTS</NavLink>
+
+          <NavLink to="/category">CATEGORIES</NavLink>
+
+          <NavLink to="/cart">CART</NavLink>
+
+          {isLoggedIn ? (
+            <>
+              <NavLink to="/profile">MY PROFILE</NavLink>
+              <NavLink to="/orders">MY ORDERS</NavLink>
+            </>
+          ) : (
+            <NavLink to="/auth">LOGIN / REGISTER</NavLink>
+          )}
+
+          <NavLink to="/help">HELP</NavLink>
+
+        </div>
+
+        {/* HAMBURGER BUTTON */}
+        <button
+          type="button"
+          className="menu-toggle"
+          onClick={() => setMenuOpen(true)}
+          aria-label="Open navigation menu"
+          aria-expanded={menuOpen}
+        >
+          <span></span>
+          <span></span>
+          <span></span>
         </button>
-      </div>
 
-      <NavLink to="/" end>
-        HOME
-      </NavLink>
+      </nav>
 
-      <NavLink to="/products">
-        PRODUCTS
-      </NavLink>
+      {/* SIDEBAR OVERLAY */}
+      <div
+        className={`sidebar-overlay ${menuOpen ? "show" : ""}`}
+        onClick={closeMenu}
+        aria-hidden="true"
+      />
 
-      <NavLink to="/category">
-        CATEGORIES
-      </NavLink>
+      {/* SIDEBAR */}
+      <aside
+        className={`nav-sidebar ${menuOpen ? "open" : ""}`}
+        aria-hidden={!menuOpen}
+      >
 
-      <NavLink to="/cart">
-        CART
-      </NavLink>
+        {/* SIDEBAR HEADER */}
+        <div className="sidebar-header">
 
-  
+          <h3>ShopEasy</h3>
 
-      {isLoggedIn && (
-        <>
-          <NavLink to="/profile">
-            MY PROFILE
+          <button
+            type="button"
+            className="sidebar-close"
+            onClick={closeMenu}
+            aria-label="Close navigation menu"
+          >
+            ×
+          </button>
+
+        </div>
+
+        {/* SIDEBAR LINKS */}
+        <div className="sidebar-links">
+
+          <NavLink to="/" end onClick={closeMenu}>
+            HOME
           </NavLink>
 
-          <NavLink to="/orders">
-            MY ORDERS
+          <NavLink to="/products" onClick={closeMenu}>
+            PRODUCTS
           </NavLink>
-        </>
-      )}
 
-      {!isLoggedIn && (
-        <NavLink to="/auth">
-          Login/Sign Up
-        </NavLink>
-      )}
+          <NavLink to="/category" onClick={closeMenu}>
+            CATEGORIES
+          </NavLink>
 
-          
-      <NavLink to="/help">
-        HELP
-      </NavLink>
+          <NavLink to="/cart" onClick={closeMenu}>
+            CART
+          </NavLink>
 
-    </nav>
+          {isLoggedIn ? (
+            <>
+              <NavLink to="/profile" onClick={closeMenu}>
+                MY PROFILE
+              </NavLink>
+
+              <NavLink to="/orders" onClick={closeMenu}>
+                MY ORDERS
+              </NavLink>
+            </>
+          ) : (
+            <NavLink to="/auth" onClick={closeMenu}>
+              LOGIN / REGISTER
+            </NavLink>
+          )}
+
+          <NavLink to="/help" onClick={closeMenu}>
+            HELP
+          </NavLink>
+
+        </div>
+
+      </aside>
+    </>
   );
 }
-
-
-
- */

@@ -1,3 +1,8 @@
+
+/* ==========================================
+   RESPONSIVE REGISTRATION PAGE
+========================================== */
+
 * {
   margin: 0;
   padding: 0;
@@ -9,37 +14,31 @@ body {
 }
 
 .register-page {
+  width: 100%;
   min-height: 100vh;
   background-color: #f5f5f5;
-
   display: flex;
   justify-content: center;
   align-items: center;
-
-  padding: 20px;
+  padding: 30px 15px;
 }
 
 .register-box {
-  width: 400px;
+  width: 100%;
+  max-width: 420px;
   background-color: white;
-
   padding: 40px;
-
   border-radius: 12px;
-
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
 }
 
-/* Logo */
+/* LOGO */
 
 .register-logo {
   text-align: center;
-
   font-size: 30px;
   font-weight: bold;
-
   color: #222;
-
   margin-bottom: 20px;
 }
 
@@ -47,132 +46,236 @@ body {
   color: #ff6b00;
 }
 
-/* Heading */
+/* HEADING */
 
 .register-box h2 {
   text-align: center;
-
   font-size: 25px;
-
   margin-bottom: 8px;
+  color: #222;
 }
 
 .register-subtitle {
   text-align: center;
-
   color: #777;
-
   font-size: 14px;
-
+  line-height: 1.6;
   margin-bottom: 25px;
 }
 
-/* Input */
+/* INPUT FIELDS */
 
 .register-input-group {
+  width: 100%;
   margin-bottom: 18px;
 }
 
 .register-input-group label {
   display: block;
-
   margin-bottom: 7px;
-
   font-weight: bold;
-
   font-size: 14px;
+  color: #333;
 }
 
 .register-input-group input {
+  display: block;
   width: 100%;
-
+  min-width: 0;
   padding: 12px;
-
   border: 1px solid #ccc;
-
   border-radius: 6px;
-
   font-size: 15px;
-
   outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .register-input-group input:focus {
   border-color: #ff6b00;
+  box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.1);
 }
 
-/* Terms */
+/* TERMS */
 
 .terms {
   display: flex;
-
-  align-items: center;
-
-  gap: 7px;
-
+  align-items: flex-start;
+  gap: 8px;
   font-size: 13px;
-
+  line-height: 1.5;
   color: #555;
-
   margin-bottom: 22px;
 }
 
 .terms input {
+  flex-shrink: 0;
+  margin-top: 3px;
   cursor: pointer;
+  accent-color: #ff6b00;
 }
 
-/* Button */
+/* REGISTER BUTTON */
 
 .register-box button {
+  display: block;
   width: 100%;
-
   padding: 13px;
-
   background-color: #ff6b00;
-
   color: white;
-
   border: none;
-
   border-radius: 6px;
-
   font-size: 16px;
-
   font-weight: bold;
-
   cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
 }
 
 .register-box button:hover {
   background-color: #e85d00;
 }
 
-/* Login */
+.register-box button:active {
+  transform: scale(0.98);
+}
+
+/* LOGIN LINK */
 
 .login-link {
   text-align: center;
-
   margin-top: 25px;
-
   color: #666;
-
   font-size: 14px;
+  line-height: 1.6;
 }
 
 .login-link a {
   color: #ff6b00;
-
   text-decoration: none;
-
   font-weight: bold;
 }
 
-/* Mobile */
+.login-link a:hover {
+  text-decoration: underline;
+}
+
+/* LARGE SCREENS */
+
+@media (min-width: 1200px) {
+  .register-box {
+    max-width: 430px;
+    padding: 45px;
+  }
+}
+
+/* TABLETS */
+
+@media (max-width: 768px) {
+  .register-page {
+    padding: 25px 18px;
+  }
+
+  .register-box {
+    max-width: 400px;
+    padding: 32px;
+  }
+
+  .register-logo {
+    font-size: 28px;
+  }
+
+  .register-box h2 {
+    font-size: 23px;
+  }
+}
+
+/* MOBILE */
 
 @media (max-width: 500px) {
+  .register-page {
+    padding: 20px 14px;
+    align-items: center;
+  }
+
   .register-box {
     width: 100%;
+    max-width: 420px;
+    padding: 28px 20px;
+    border-radius: 10px;
+  }
 
-    padding: 30px 20px;
+  .register-logo {
+    font-size: 26px;
+    margin-bottom: 17px;
+  }
+
+  .register-box h2 {
+    font-size: 22px;
+  }
+
+  .register-subtitle {
+    font-size: 13px;
+    margin-bottom: 22px;
+  }
+
+  .register-input-group {
+    margin-bottom: 15px;
+  }
+
+  .register-input-group input {
+    padding: 11px;
+    font-size: 14px;
+  }
+
+  .terms {
+    font-size: 12px;
+    gap: 7px;
+  }
+
+  .register-box button {
+    padding: 12px;
+    font-size: 15px;
+  }
+
+  .login-link {
+    font-size: 13px;
+    margin-top: 20px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 360px) {
+  .register-page {
+    padding: 15px 10px;
+  }
+
+  .register-box {
+    padding: 24px 16px;
+  }
+
+  .register-logo {
+    font-size: 24px;
+  }
+
+  .register-box h2 {
+    font-size: 20px;
+  }
+
+  .register-input-group label {
+    font-size: 13px;
+  }
+
+  .register-input-group input {
+    padding: 10px;
+    font-size: 13px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .register-box button,
+  .register-input-group input {
+    transition: none;
   }
 }

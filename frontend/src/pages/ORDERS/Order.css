@@ -2,6 +2,7 @@
 /* ==========================================
    PREMIUM MODERN MY ORDERS DESIGN
    Existing class names preserved
+   Responsive for All Devices
 ========================================== */
 
 .orders-page {
@@ -10,6 +11,7 @@
   background: #f1f5f9;
   font-family: "Segoe UI", Arial, sans-serif;
   color: #0f172a;
+  box-sizing: border-box;
 }
 
 /* HEADER */
@@ -244,9 +246,113 @@
   line-height: 1.8;
 }
 
-/* TABLET */
+/* ==========================================
+   GRAND TOTAL - COLORFUL PREMIUM BOX
+========================================== */
+
+.grand-total {
+  position: relative;
+  max-width: 1200px;
+  margin: 35px auto 10px;
+  padding: 30px 35px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+
+   background: linear-gradient(
+    120deg,
+    #047857,
+    #10b981,
+    #34d399
+  );
+
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 18px;
+  color: #ffffff;
+
+  box-shadow: 0 12px 30px rgba(16, 185, 129, 0.20);
+
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* DECORATIVE CIRCLE */
+
+.grand-total::before {
+  content: "";
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  right: 12%;
+  top: -115px;
+  border: 25px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.grand-total::after {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  right: -25px;
+  bottom: -70px;
+  background: rgba(255, 255, 255, 0.10);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* HOVER EFFECT */
+
+.grand-total:hover {
+  box-shadow: 0 17px 35px rgba(16, 185, 129, 0.28);
+}
+
+/* GRAND TOTAL HEADING */
+
+.grand-total h2 {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: #ffffff;
+  font-size: 23px;
+  font-weight: 750;
+}
+
+/* GRAND TOTAL AMOUNT */
+
+.grand-total p {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: 850;
+  letter-spacing: 0.5px;
+}
+
+/* OPTIONAL DESCRIPTION */
+
+.grand-total span {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin-top: 6px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
 
 @media (max-width: 900px) {
+
   .orders-page {
     padding: 35px 4%;
   }
@@ -265,11 +371,18 @@
   .order-details h2 {
     font-size: 18px;
   }
+
+  .grand-total {
+    padding: 27px;
+  }
 }
 
-/* MOBILE */
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
 
 @media (max-width: 600px) {
+
   .orders-page {
     padding: 25px 13px;
   }
@@ -335,11 +448,41 @@
   .no-orders h2 {
     font-size: 22px;
   }
+
+  /* GRAND TOTAL MOBILE */
+
+  .grand-total {
+    margin-top: 25px;
+    padding: 23px 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    border-radius: 14px;
+  }
+
+  .grand-total h2 {
+    font-size: 18px;
+  }
+
+  .grand-total p {
+    font-size: 27px;
+  }
+
+  .grand-total span {
+    font-size: 11px;
+  }
 }
 
-/* SMALL MOBILE */
+/* ==========================================
+   SMALL MOBILE
+========================================== */
 
 @media (max-width: 380px) {
+
+  .orders-page {
+    padding: 22px 10px;
+  }
+
   .order-card {
     gap: 9px;
     padding: 10px;
@@ -358,14 +501,30 @@
   .order-details p {
     font-size: 10px;
   }
+
+  .grand-total {
+    padding: 20px 16px;
+  }
+
+  .grand-total h2 {
+    font-size: 17px;
+  }
+
+  .grand-total p {
+    font-size: 24px;
+  }
 }
 
-/* ACCESSIBILITY */
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
 
 @media (prefers-reduced-motion: reduce) {
+
   .order-card,
   .order-image,
-  .cancel-order-btn {
+  .cancel-order-btn,
+  .grand-total {
     transition: none;
   }
 }

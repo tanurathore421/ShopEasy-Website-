@@ -193,8 +193,7 @@ function Cart() {
   // CART UI
   return (
     <div className="cart-page">
-      <h1>Product Cart</h1>
-
+      
       {cart.length === 0 ? (
         <div className="empty-cart">
           <h2>Cart is Empty</h2>
