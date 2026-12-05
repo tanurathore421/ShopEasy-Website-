@@ -20,6 +20,10 @@ module.exports = router;
  */
 
 
+const express = require("express");
+const router = express.Router();
+const generateCaptcha = require("../UTILS/captcha");
+
 router.get("/captcha", (req, res) => {
   const captcha = generateCaptcha();
 
@@ -28,6 +32,7 @@ router.get("/captcha", (req, res) => {
   req.session.save((err) => {
     if (err) {
       console.error("CAPTCHA SESSION SAVE ERROR:", err);
+
       return res.status(500).json({
         message: "Could not generate captcha",
       });
@@ -41,3 +46,5 @@ router.get("/captcha", (req, res) => {
     });
   });
 });
+
+module.exports = router;
