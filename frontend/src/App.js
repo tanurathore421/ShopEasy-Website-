@@ -18,7 +18,7 @@ import Categories from "./pages/CATEGORY/categories";
 import Profile from "./pages/PROFILE/Profile";
 import Cart from "./pages/CART/cart";
 import Orders from "./pages/ORDERS/Order";
-import AdminDashboard from "./pages/ADMIN/admin";
+import AdminDashboard from "./pages/admin/admin";
 import Auth from "./pages/AUTH/auth";
 import Checkout from "./pages/CHECKOUT/checkout";
 import Help from "./pages/HELP/help";
