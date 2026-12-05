@@ -4,7 +4,7 @@ import axios from "axios";
 import { useNavigate, useLocation } from "react-router-dom";
 import "./checkout.css";
 
-const API_URL = "http://localhost:3000/api";
+const API_URL = "https://shopeasy-website-2qdz.onrender.com/api";
 
 function Checkout() {
   const [paymentMethod, setPaymentMethod] = useState("");

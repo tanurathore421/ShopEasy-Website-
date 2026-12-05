@@ -2,7 +2,7 @@
 import  { useCallback, useEffect, useState } from "react";
 import "./ManageCustomers.css";
 
-const API_URL = "http://localhost:3000/api/admin/customers";
+const API_URL = "https://shopeasy-website-2qdz.onrender.com/api/admin/customers";
 
 const formatDate = (date) => {
   if (!date) return "—";

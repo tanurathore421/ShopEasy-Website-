@@ -17,7 +17,7 @@ function Login() {
   const getCaptcha = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:3000/api/captcha/captcha",
+        "https://shopeasy-website-2qdz.onrender.com/api/captcha/captcha",
         {
           withCredentials: true,
         }
@@ -47,7 +47,7 @@ function Login() {
       setLoading(true);
 
       const response = await axios.post(
-        "http://localhost:3000/api/auth/login",
+        "https://shopeasy-website-2qdz.onrender.com/api/auth/login",
         {
           email,
           password,

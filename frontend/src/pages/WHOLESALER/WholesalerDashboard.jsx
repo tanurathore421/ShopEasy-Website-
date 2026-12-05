@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./WholesalerDashboard.css";
 
-const API = "http://localhost:3000/api/wholesaler";
+const API = "https://shopeasy-website-2qdz.onrender.com/api/wholesaler";
 
 const initialForm = {
   name: "",

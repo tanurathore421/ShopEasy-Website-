@@ -2,7 +2,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import "./ManageOrders.css";
 
-const API_URL = "http://localhost:3000/api/admin/orders";
+const API_URL = "https://shopeasy-website-2qdz.onrender.com/api/admin/orders";
 
 const ORDER_STATUSES = [
   "Pending",

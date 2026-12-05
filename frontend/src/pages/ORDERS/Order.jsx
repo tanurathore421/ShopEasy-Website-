@@ -19,7 +19,7 @@ const Orders = () => {
 
     try {
       const response = await axios.get(
-        "http://localhost:3000/api/orders/orders",
+        "https://shopeasy-website-2qdz.onrender.com/api/orders/orders",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -73,7 +73,7 @@ const Orders = () => {
 
     try {
       await axios.put(
-        `http://localhost:3000/api/orders/${orderId}/cancel`,
+        `https://shopeasy-website-2qdz.onrender.com/api/orders/${orderId}/cancel`,
         {},
         {
           headers: {
@@ -124,7 +124,7 @@ const Orders = () => {
 
     try {
       await axios.delete(
-        `http://localhost:3000/api/orders/remove/${orderId}`,
+        `https://shopeasy-website-2qdz.onrender.com/api/orders/remove/${orderId}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,

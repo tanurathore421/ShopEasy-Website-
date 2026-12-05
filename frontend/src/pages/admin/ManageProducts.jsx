@@ -2,8 +2,8 @@
 import React, { useCallback, useEffect, useState } from "react";
 import "./ManageProducts.css";
 
-const API_URL = "http://localhost:3000/api/admin/products";
-const INVENTORY_URL = "http://localhost:3000/api/admin/inventory/summary";
+const API_URL = "https://shopeasy-website-2qdz.onrender.com/api/admin/products";
+const INVENTORY_URL = "https://shopeasy-website-2qdz.onrender.com/api/admin/inventory/summary";
 
 const emptyForm = {
   image: "",

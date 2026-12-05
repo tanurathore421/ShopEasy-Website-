@@ -59,7 +59,7 @@ function Register() {
 
     try {
       const response = await axios.post(
-        "http://localhost:3000/api/auth/register",
+        "https://shopeasy-website-2qdz.onrender.com/api/auth/register",
         {
           name: name.trim(),
           email: email.trim().toLowerCase(),
@@ -231,7 +231,7 @@ function Register() {
     // connect to backend api
     try{
       const response= await axios.post(
-        "http://localhost:3000/api/auth/register",
+        "https://shopeasy-website-2qdz.onrender.com/api/auth/register",
         {
           name,
           email,

@@ -45,7 +45,7 @@ function Auth({ onClose, onLoginSuccess }) {
   const getCaptcha = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:3000/api/captcha/captcha",
+        "https://shopeasy-website-2qdz.onrender.com/api/captcha/captcha",
         {
           withCredentials: true,
         }
@@ -76,7 +76,7 @@ const handleLogin = async (e) => {
 
   try {
     const response = await axios.post(
-      "http://localhost:3000/api/auth/login",
+      "https://shopeasy-website-2qdz.onrender.com/api/auth/login",
       {
         email: email.trim().toLowerCase(),
         password,
@@ -180,7 +180,7 @@ const handleRegister = async (e) => {
 
   try {
     const response = await axios.post(
-      "http://localhost:3000/api/auth/register",
+      "https://shopeasy-website-2qdz.onrender.com/api/auth/register",
       {
         name: name.trim(),
         email: registerEmail.trim().toLowerCase(),

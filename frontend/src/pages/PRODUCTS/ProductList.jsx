@@ -13,7 +13,7 @@ function ProductList() {
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
 
-  const API_URL = "http://localhost:3000/api";
+  const API_URL = "https://shopeasy-website-2qdz.onrender.com/api";
 
   // Read search and category from URL
   useEffect(() => {

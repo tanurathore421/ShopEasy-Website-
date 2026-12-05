@@ -2,7 +2,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import "./ManageWholesalers.css";
 
-const API_URL = "http://localhost:3000/api/admin/wholesalers";
+const API_URL = "https://shopeasy-website-2qdz.onrender.com/api/admin/wholesalers";
 
 const emptyForm = {
   name: "",

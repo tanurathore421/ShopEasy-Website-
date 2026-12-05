@@ -10,7 +10,7 @@ import ManageSupplierProducts from "./ManageSupplierProducts";
 
 import "./admin.css";
 
-const API_URL = "http://localhost:3000/api/admin/dashboard";
+const API_URL = "https://shopeasy-website-2qdz.onrender.com/api/admin/dashboard";
 
 const initialStats = {
   totalProducts: 0,

@@ -2,7 +2,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import "./ManageSupplierProducts.css";
 
-const API_URL = "http://localhost:3000/api/admin/supplier-products";
+const API_URL = "https://shopeasy-website-2qdz.onrender.com/api/admin/supplier-products";
 
 const formatCurrency = (value) =>
   new Intl.NumberFormat("en-IN", {

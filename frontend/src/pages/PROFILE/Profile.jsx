@@ -3,7 +3,7 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import "./Profile.css";
 
-const API_URL = "http://localhost:3000/api/auth";
+const API_URL = "https://shopeasy-website-2qdz.onrender.com/api/auth";
 
 function Profile() {
   const [user, setUser] = useState(null);
@@ -411,7 +411,7 @@ function Profile() {
 
       try {
         const response = await axios.get(
-          "http://localhost:3000/api/auth/profile",
+          "https://shopeasy-website-2qdz.onrender.com/api/auth/profile",
           {
             headers: {
               Authorization: `Bearer ${token}`,
