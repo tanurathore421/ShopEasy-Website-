@@ -35,7 +35,7 @@ const PORT = process.env.PORT || 3000;
 
 app.use(
   cors({
-    origin: "http://localhost:3001",
+    origin: "https://shop-easy-website.vercel.app",
     credentials: true,
   })
 );
@@ -102,7 +102,7 @@ dotenv.config();
 const app=express();
 app.use(cors(
    {
-        origin: "http://localhost:3001",
+        origin: "https://shop-easy-website.vercel.app",
         credentials: true
     }
 ));
