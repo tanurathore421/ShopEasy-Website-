@@ -16,17 +16,15 @@ function Login() {
   // Get CAPTCHA
   const getCaptcha = async () => {
     try {
-      const response = await axios.get(
-        "https://shopeasy-website-2qdz.onrender.com/api/captcha/captcha",
-        {
-          withCredentials: true,
-        }
-      );
+      const response = await axios.get("/api/captcha/captcha", {
+        withCredentials: true,
+      });
 
       setCaptchaImage(response.data.captcha);
       setCaptcha("");
     } catch (error) {
       console.error("CAPTCHA ERROR:", error);
+      alert("Unable to load CAPTCHA. Please refresh.");
     }
   };
 
@@ -38,7 +36,7 @@ function Login() {
   const handleLogin = async (e) => {
     e.preventDefault();
 
-    if (!email || !password || !captcha) {
+    if (!email.trim() || !password || !captcha.trim()) {
       alert("Please fill in all fields");
       return;
     }
@@ -47,11 +45,11 @@ function Login() {
       setLoading(true);
 
       const response = await axios.post(
-        "https://shopeasy-website-2qdz.onrender.com/api/auth/login",
+        "/api/auth/login",
         {
-          email,
+          email: email.trim(),
           password,
-          captcha,
+          captcha: captcha.trim().toUpperCase(),
         },
         {
           withCredentials: true,
@@ -87,8 +85,6 @@ function Login() {
       console.log("USER:", user);
       console.log("ROLE:", role);
 
-      /* alert("Login successful"); */
-
       // Redirect based on role
       if (role === "admin") {
         navigate("/admin", { replace: true });
@@ -97,17 +93,13 @@ function Login() {
       } else {
         navigate("/profile", { replace: true });
       }
-
     } catch (error) {
       console.error("LOGIN ERROR:", error);
       console.error("SERVER RESPONSE:", error.response?.data);
 
-      alert(
-        error.response?.data?.message || "Login failed"
-      );
+      alert(error.response?.data?.message || "Login failed");
 
-      getCaptcha();
-
+      await getCaptcha();
     } finally {
       setLoading(false);
     }
@@ -116,19 +108,15 @@ function Login() {
   return (
     <div className="login-page">
       <div className="login-box">
-
         <div className="logo">
           Shop<span>Easy</span>
         </div>
 
         <h2>Welcome Back!</h2>
 
-        <p className="subtitle">
-          Login to your account
-        </p>
+        <p className="subtitle">Login to your account</p>
 
         <form onSubmit={handleLogin}>
-
           {/* Email */}
           <div className="input-group">
             <label>Email</label>
@@ -157,7 +145,6 @@ function Login() {
 
           {/* CAPTCHA */}
           <div className="captcha-group">
-
             <div className="captcha-box">
               <span>{captchaImage}</span>
             </div>
@@ -176,39 +163,31 @@ function Login() {
               value={captcha}
               onChange={(e) => setCaptcha(e.target.value)}
               required
+              autoComplete="off"
             />
-
           </div>
 
           {/* Options */}
           <div className="options">
-
             <label>
               <input type="checkbox" />
               Remember me
             </label>
 
-            <a href="/auth">
-              Forgot Password?
-            </a>
-
+            <a href="/auth">Forgot Password?</a>
           </div>
 
           <button type="submit" disabled={loading}>
             {loading ? "Logging in..." : "Login"}
           </button>
-
         </form>
 
         <p className="signup">
           Don't have an account?
           <br />
 
-          <a href="/register">
-            Sign Up
-          </a>
+          <a href="/register">Sign Up</a>
         </p>
-
       </div>
     </div>
   );

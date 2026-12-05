@@ -1,0 +1,9 @@
+
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://shopeasy-website-2qdz.onrender.com/api/:path*"
+    }
+  ]
+}
