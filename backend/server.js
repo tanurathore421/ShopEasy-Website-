@@ -30,6 +30,7 @@ const {
 } = require("./SERVICES/paymentReservationCleanup");
 
 const app = express();
+app.set("trust proxy", 1);
 
 const PORT = process.env.PORT || 3000;
 
@@ -40,6 +41,9 @@ app.use(
   })
 );
 
+
+
+
 app.use(
   session({
     secret: process.env.SESSION_SECRET || process.env.JWT_SECRET,
@@ -47,7 +51,8 @@ app.use(
     saveUninitialized: false,
     cookie: {
       httpOnly: true,
-      secure: false,
+      secure: true,
+      sameSite: "none",
       maxAge: 24 * 60 * 60 * 1000,
     },
   })
